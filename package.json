@@ -1,0 +1,29 @@
+{
+  "name": "lokvani",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nyuvan/LOKVANI.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Nyuvan/LOKVANI/issues"
+  },
+  "homepage": "https://github.com/Nyuvan/LOKVANI#readme",
+  "dependencies": {
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

@@ -1,0 +1,207 @@
+const STORAGE_KEY = "lokvani_state_v1";
+
+const DEFAULT_STATE = {
+  saved: {}, // { [expressionId]: { savedAt: number, note: string } }
+  history: [], // string[] of recently explored expression IDs (most recent first)
+  practice: {
+    reviews: {}, // { [expressionId]: { intervalDays, ease, nextDueAt, lastReviewedAt, attempts, correctCount } }
+    totalAttempts: 0,
+    totalCorrect: 0,
+  },
+  preferences: {
+    lastView: "explore",
+  },
+};
+
+function readState() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(DEFAULT_STATE);
+    const parsed = JSON.parse(raw);
+    return {
+      saved: parsed.saved && typeof parsed.saved === "object" ? parsed.saved : {},
+      history: Array.isArray(parsed.history) ? parsed.history : [],
+      practice: {
+        reviews:
+          parsed.practice?.reviews && typeof parsed.practice.reviews === "object"
+            ? parsed.practice.reviews
+            : {},
+        totalAttempts: Number(parsed.practice?.totalAttempts) || 0,
+        totalCorrect: Number(parsed.practice?.totalCorrect) || 0,
+      },
+      preferences: {
+        lastView: parsed.preferences?.lastView || "explore",
+      },
+    };
+  } catch {
+    return structuredClone(DEFAULT_STATE);
+  }
+}
+
+function writeState(state) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Ignore storage quota or private-mode errors gracefully
+  }
+}
+
+export function isSaved(id) {
+  const state = readState();
+  return Boolean(state.saved[id]);
+}
+
+export function getSavedEntries() {
+  const state = readState();
+  return Object.entries(state.saved)
+    .map(([id, data]) => ({
+      id,
+      savedAt: data.savedAt || 0,
+      note: data.note || "",
+    }))
+    .sort((a, b) => b.savedAt - a.savedAt);
+}
+
+export function getSavedNote(id) {
+  const state = readState();
+  return state.saved[id]?.note || "";
+}
+
+export function toggleSave(id) {
+  const state = readState();
+  if (state.saved[id]) {
+    delete state.saved[id];
+    writeState(state);
+    return false;
+  }
+  state.saved[id] = {
+    savedAt: Date.now(),
+    note: "",
+  };
+  writeState(state);
+  return true;
+}
+
+export function updateNote(id, note) {
+  const state = readState();
+  if (!state.saved[id]) {
+    state.saved[id] = {
+      savedAt: Date.now(),
+      note: String(note || ""),
+    };
+  } else {
+    state.saved[id].note = String(note || "");
+  }
+  writeState(state);
+}
+
+export function recordExplored(id) {
+  if (!id) return;
+  const state = readState();
+  state.history = [id, ...state.history.filter((item) => item !== id)].slice(0, 12);
+  writeState(state);
+}
+
+export function getExploredHistory() {
+  return readState().history;
+}
+
+export function clearExploredHistory() {
+  const state = readState();
+  state.history = [];
+  writeState(state);
+}
+
+/**
+ * Spaced revision scheduling (simplified SM-2-inspired)
+ * quality: 'again' | 'good' | 'easy'
+ */
+export function recordPracticeResult(id, isCorrect, quality = null) {
+  const state = readState();
+  const prev = state.practice.reviews[id] || {
+    intervalDays: 0,
+    ease: 2.5,
+    nextDueAt: 0,
+    lastReviewedAt: 0,
+    attempts: 0,
+    correctCount: 0,
+  };
+
+  const mode = quality || (isCorrect ? "good" : "again");
+  let nextInterval = 1;
+  let nextEase = prev.ease;
+
+  if (mode === "again") {
+    nextInterval = 0; // Due again immediately / same session
+    nextEase = Math.max(1.3, prev.ease - 0.2);
+  } else if (mode === "good") {
+    nextInterval = prev.intervalDays === 0 ? 1 : Math.round(prev.intervalDays * prev.ease);
+  } else if (mode === "easy") {
+    nextInterval = prev.intervalDays === 0 ? 3 : Math.round(prev.intervalDays * (prev.ease + 0.3));
+    nextEase = Math.min(3.0, prev.ease + 0.15);
+  }
+
+  const now = Date.now();
+  const dayMs = 24 * 60 * 60 * 1000;
+
+  state.practice.reviews[id] = {
+    intervalDays: nextInterval,
+    ease: Number(nextEase.toFixed(2)),
+    nextDueAt: now + nextInterval * dayMs,
+    lastReviewedAt: now,
+    attempts: prev.attempts + 1,
+    correctCount: prev.correctCount + (isCorrect ? 1 : 0),
+  };
+
+  state.practice.totalAttempts += 1;
+  if (isCorrect) {
+    state.practice.totalCorrect += 1;
+  }
+
+  writeState(state);
+  return state.practice.reviews[id];
+}
+
+export function getPracticeStats(allIds = []) {
+  const state = readState();
+  const reviews = state.practice.reviews;
+  const now = Date.now();
+
+  const reviewedIds = Object.keys(reviews);
+  const dueIds = allIds.filter((id) => {
+    const rev = reviews[id];
+    return !rev || rev.nextDueAt <= now;
+  });
+
+  return {
+    reviewedCount: reviewedIds.length,
+    totalAttempts: state.practice.totalAttempts,
+    totalCorrect: state.practice.totalCorrect,
+    accuracy:
+      state.practice.totalAttempts > 0
+        ? Math.round((state.practice.totalCorrect / state.practice.totalAttempts) * 100)
+        : null,
+    dueIds,
+    reviews,
+  };
+}
+
+export function resetPracticeProgress() {
+  const state = readState();
+  state.practice = {
+    reviews: {},
+    totalAttempts: 0,
+    totalCorrect: 0,
+  };
+  writeState(state);
+}
+
+export function setLastView(view) {
+  const state = readState();
+  state.preferences.lastView = view;
+  writeState(state);
+}
+
+export function getLastView() {
+  return readState().preferences.lastView || "explore";
+}

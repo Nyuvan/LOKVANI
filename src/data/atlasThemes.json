@@ -1,0 +1,157 @@
+[
+  {
+    "id": "contextual-hindi",
+    "tag": "contextual-hindi",
+    "kicker": "Lens 01 · Pragmatics",
+    "title": "Contextual Hindi Words",
+    "subtitle": "Why dictionary definitions miss half the conversation.",
+    "summary": "High-frequency Hindi words like अच्छा (acchā), बस (bas), and ठीक है (ṭhīk hai) carry very little fixed meaning on their own. Pitch, pause, and social relationship do the real work.",
+    "evidenceLabel": "Documented linguistic pattern",
+    "body": [
+      "A learner who memorizes अच्छा (acchā) as 'good' is quickly puzzled when a speaker uses it to say 'Oh really?', 'I see', 'Wait, what?', or 'Anyway, moving on'. In spoken Hindi, these particles act as conversational steering wheels.",
+      "Similarly, past-tense forms like अभी आया (abhī āyā — literally 'came just now') signal immediate future arrival ('be right there'), while थोड़ा सा (thoṛā sā) softens requests and criticism."
+    ],
+    "matrixTitle": "Prosody & Context Shift",
+    "matrix": [
+      {
+        "form": "अच्छा (acchā) — flat, brief",
+        "shift": "Acknowledgement ('Got it / I see')",
+        "note": "Neutral listener feedback; can feel curt with elders unless paired with जी (jī)."
+      },
+      {
+        "form": "अच्छा? (acchā?) — rising pitch",
+        "shift": "Surprise ('Oh, really?!')",
+        "note": "Invites the speaker to elaborate."
+      },
+      {
+        "form": "अच्छा... (acchā...) — drawn out",
+        "shift": "Skepticism or topic transition ('Hmm, well...')",
+        "note": "Signals doubt or prepares to change the subject."
+      }
+    ]
+  },
+  {
+    "id": "code-switching",
+    "tag": "code-switching",
+    "kicker": "Lens 02 · Bilingual Grammar",
+    "title": "Hindi–English Code-Switching",
+    "subtitle": "Hinglish is not random mixing—it follows clear grammatical patterns.",
+    "summary": "Bilingual Hindi–English speakers routinely combine English content words with Hindi grammar, or open English clauses with Hindi discourse markers.",
+    "evidenceLabel": "Documented in bilingual speech research; specific dialogue examples illustrative",
+    "body": [
+      "One of the most productive patterns in Hinglish is the bilingual conjunct verb: an English noun or verb stem paired with a Hindi light verb like करना (karnā — to do) or होना (honā — to happen). Phrases like 'manage ho jāegā', 'adjust kar lenge', and 'lunch kar liyā?' follow Hindi word order and tense inflection while borrowing English vocabulary.",
+      "Conversely, Hindi discourse tags—अरे यार (are yār), मतलब (matlab), अच्छा (acchā), बिल्कुल (bilkul)—frequently frame English sentences to add warmth, urgency, or softening that plain English can lack in Indian social settings."
+    ],
+    "matrixTitle": "Common Structural Patterns",
+    "matrix": [
+      {
+        "form": "English verb/noun + करना / होना",
+        "shift": "मैनेज हो जाएगा (mainedj ho jāegā)",
+        "note": "Hindi carries tense, aspect, and politeness; English supplies the action concept."
+      },
+      {
+        "form": "Hindi discourse marker + English clause",
+        "shift": "Matlab, it depends on the timeline.",
+        "note": "Preserves conversational warmth and rhythm."
+      },
+      {
+        "form": "English apology/thanks in Hindi frame",
+        "shift": "Sorry, merā matlab woh nahīn thā.",
+        "note": "English 'sorry' and 'thank you' often feel lighter than formal Hindi equivalents."
+      }
+    ]
+  },
+  {
+    "id": "formal-vs-casual",
+    "tag": "formal-vs-casual",
+    "kicker": "Lens 03 · Social Register",
+    "title": "Formal vs. Casual Register",
+    "subtitle": "Every second-person sentence encodes relationship, age, and distance.",
+    "summary": "Hindi does not have a single neutral 'you'. Choosing between तू (tū), तुम (tum), and आप (āp) reshapes pronouns, verb endings, and imperatives simultaneously.",
+    "evidenceLabel": "Core documented feature of Hindi grammar",
+    "body": [
+      "English uses 'you' for a close friend, a stranger, and a head of state alike, relying on tone and modal verbs ('Could you...') for politeness. Hindi encodes social distance directly into the grammar.",
+      "Using आप (āp) with -इए (-iye) or -इएगा (-iyegā) imperatives signals respect and courtesy. तुम (tum) with -ओ (-o) signals warmth and peer familiarity. तू (tū) is reserved for deep intimacy, children, or—if used outside those bounds—disrespect."
+    ],
+    "matrixTitle": "The Three-Tier Imperative Scale",
+    "matrix": [
+      {
+        "form": "सुनिए / सुनिएगा (suniye / suniyegā)",
+        "shift": "आप (āp) — Respectful & polite",
+        "note": "Safe with strangers, elders, colleagues, and service staff."
+      },
+      {
+        "form": "सुनो (suno)",
+        "shift": "तुम (tum) — Warm & familiar",
+        "note": "Friends, peers, siblings, or younger acquaintances."
+      },
+      {
+        "form": "सुन (sun)",
+        "shift": "तू (tū) — Intimate or abrupt",
+        "note": "Close childhood friends or urgent warnings; risky if misapplied."
+      }
+    ]
+  },
+  {
+    "id": "conversational-intent",
+    "tag": "conversational-intent",
+    "kicker": "Lens 04 · Pragmatic Intent",
+    "title": "Conversational Intent & Indirectness",
+    "subtitle": "How warmth, refusal, and care are communicated without saying them literally.",
+    "summary": "Direct translations often misread intent: a question about food can mean 'I care about you', and 'let's see' can mean a polite 'no'.",
+    "evidenceLabel": "Documented pragmatic patterns",
+    "body": [
+      "In many Hindi-speaking households and friendships, खाना खा लिया? (khānā khā liyā? — 'Have you eaten?') or आप कहाँ जा रहे हैं? ('Where are you going?') are phatic expressions of care and neighborliness, not literal interrogations.",
+      "Similarly, protecting harmony often favors indirectness over blunt refusal. देखते हैं (dekhte hain — 'let's see') or समय मिला तो (samay milā to — 'if time permits') can gently decline an invitation without causing awkwardness."
+    ],
+    "matrixTitle": "Surface Words vs. Social Intent",
+    "matrix": [
+      {
+        "form": "खाना खा लिया? (Have you eaten?)",
+        "shift": "Caring check-in ('How are you doing?')",
+        "note": "Common among family and close friends."
+      },
+      {
+        "form": "देखते हैं (Let's see)",
+        "shift": "Tentative deferral or soft 'no'",
+        "note": "Context and follow-up determine whether it's genuine or polite refusal."
+      },
+      {
+        "form": "धन्यवाद (dhanyavād) to a close friend",
+        "shift": "Can sound unexpectedly distant",
+        "note": "Close peers often prefer warmth or casual 'thank you' over formal Hindi thanks."
+      }
+    ]
+  },
+  {
+    "id": "variation",
+    "tag": "variation",
+    "kicker": "Lens 05 · Scope & Evidence",
+    "title": "Variation & Honest Boundaries",
+    "subtitle": "What this atlas covers—and what it refuses to overclaim.",
+    "summary": "Hindi spans vast regional, generational, and urban–rural diversity. LOKVANI documents widely attested conversational Hindi and urban Hindi–English bilingual patterns without inventing regional stereotypes.",
+    "evidenceLabel": "Editorial scope & limitations",
+    "body": [
+      "Spoken Hindi varies across Delhi, Lucknow, Patna, Jaipur, Bhopal, Mumbai, and diaspora communities—not only in vocabulary (such as Urdu-leaning शुक्रिया vs. Sanskrit-leaning धन्यवाद) but also in pronoun habits (for instance, broader use of हम 'ham' for singular 'I' in eastern Hindi belts).",
+      "Because this v1 dataset does not conduct original field surveys or corpus frequency studies, LOKVANI labels every entry as either 'Verified usage' (well-established in standard Hindi grammar and pragmatics) or 'Illustrative' (realistic conversational examples constructed to demonstrate a pattern). We avoid unverified claims about 'how everyone in city X speaks'."
+    ],
+    "matrixTitle": "Evidence Labeling in LOKVANI",
+    "matrix": [
+      {
+        "form": "Verified usage",
+        "shift": "Established grammar & pragmatics",
+        "note": "Core particles (acchā, bas, zarā), pronominal tiers (tū/tum/āp), and documented Hinglish structures."
+      },
+      {
+        "form": "Illustrative",
+        "shift": "Realistic example sentences",
+        "note": "Constructed dialogues showing how a pattern appears in everyday speech; not drawn from a recorded corpus."
+      },
+      {
+        "form": "Out of scope in v1",
+        "shift": "Original dialect surveys",
+        "note": "No fabricated speaker percentages, city-level claims, or invented citations."
+      }
+    ]
+  }
+]

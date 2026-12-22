@@ -13,11 +13,11 @@
   --ink-muted: #55514a;
   --ink-subtle: #736d63;
 
-  --accent: #b8523a;
+  --accent: #ac4a31;
   --accent-hover: #9c422c;
   --accent-soft: #f3e3de;
 
-  --sage: #5d6f5e;
+  --sage: #526452;
   --sage-soft: #e6ece6;
 
   --border: #dcd5c7;
@@ -1406,6 +1406,24 @@ body {
 
 .source-list li + li {
   margin-top: 0.35rem;
+}
+
+/* Touch targets: desktop density stays compact; coarse pointers get 44px. */
+@media (pointer: coarse) {
+  .btn,
+  .chip,
+  .option-btn,
+  .menu-toggle,
+  .nav-link,
+  .mobile-nav-link,
+  .history-pill,
+  .input {
+    min-height: 44px;
+  }
+
+  .chip {
+    padding-block: 0.55rem;
+  }
 }
 
 .sr-only {

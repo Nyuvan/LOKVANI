@@ -1,3 +1,11 @@
+# Handoff — 2026-12-22 (Milestone 6: presentation polish)
+
+## Milestone 6 (latest) — targeted polish after screenshot/CDP inspection
+
+Inspected the committed Milestone 5 tree (clean, `7398756`) at 390×844 / 768×1024 / 1440×900. No horizontal overflow at any size (earlier screenshot clipping was a headless `--window-size` DSF artifact; CDP emulation measurements are authoritative), navigation/focus-visible/skip-link/reduced-motion CSS already sound. Three evidence-based fixes applied, nothing redesigned: (1) `--accent` darkened #b8523a→#ac4a31 (4.41→5.02:1 on paper; white-on-accent 4.88→5.56:1) and `--sage` #5d6f5e→#526452 (4.49→5.3:1) so small terracotta/sage text meets AA; (2) `@media (pointer: coarse)` gives buttons/chips/options/nav/menu-toggle a 44px minimum height (verified 44px under CDP coarse-pointer emulation; desktop unchanged); (3) Explore's two `scrollIntoView({behavior:"smooth"})` calls now use `auto` under `prefers-reduced-motion`. Full journey QA (search→inspect अच्छा→save→Practice-this-expression→Situation Practice answer→Learning Hub→Collection→About→reload persistence) passed at all three sizes with zero console errors/exceptions and no overflow; `validate:data`, 37 tests, and build all pass. No linguistic data, review statuses, storage schema, or features changed.
+
+---
+
 # Handoff — 2026-12-22 (Milestone 5: validation framework, docs only)
 
 ## Milestone 5 (latest) — real-world validation framework, nothing validated yet

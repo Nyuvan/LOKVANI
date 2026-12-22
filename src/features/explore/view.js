@@ -6,6 +6,11 @@ import { stopSpeech } from "../../js/speech.js";
 import { renderAtlasSection } from "./atlasSection.js";
 import { buildMisunderstandings, buildRecallChallenge, deriveRegisterOptions, evaluateRecall, findScenarioFor, getAlternatives } from "./explorerEngine.js";
 
+// Respect prefers-reduced-motion for programmatic scrolling (CSS gates the rest).
+function scrollBehavior() {
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
+
 export function renderExploreView(root, expressions, initialFocusId = null, atlasThemes = [], scenarios = [], alternativeGroups = []) {
   const byId = new Map(expressions.map((e) => [e.id, e]));
   // One-shot focus from the Learning Hub; an explicit caller-supplied id wins.
@@ -268,7 +273,7 @@ export function renderExploreView(root, expressions, initialFocusId = null, atla
       if (detailEl) {
         animateDetailReveal(detailEl);
         if (window.innerWidth < 980) {
-          detailEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          detailEl.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
         }
       }
     } else if (action === "toggle-save" && id) {
@@ -309,7 +314,7 @@ export function renderExploreView(root, expressions, initialFocusId = null, atla
       state.comparisonIndex = 0;
       recordExplored(id);
       renderResultsOnly();
-      shell.querySelector("#explore-detail-slot")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      shell.querySelector("#explore-detail-slot")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
     }
   });
 

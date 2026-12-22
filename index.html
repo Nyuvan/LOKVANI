@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LOKVANI — Hindi–English Contextual Language Learning</title>
+    <meta
+      name="description"
+      content="A practical Hindi–English learning resource for tone, social register, Hinglish, and everyday communicative intent."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#explore" class="brand" data-nav="explore" aria-label="LOKVANI Home">
+          <span class="brand-mark" aria-hidden="true">लो</span>
+          <span class="brand-text">
+            <span class="brand-name">LOKVANI</span>
+            <span class="brand-sub">Contextual Language Learning</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-list" id="desktop-nav">
+            <li><a href="#explore" class="nav-link" data-nav="explore">Explore</a></li>
+            <li>
+              <a href="#collection" class="nav-link" data-nav="collection">
+                My Collection <span class="nav-count" id="nav-saved-count" aria-label="saved count">0</span>
+              </a>
+            </li>
+            <li><a href="#practice" class="nav-link" data-nav="practice">Practice</a></li>
+            <li><a href="#about" class="nav-link" data-nav="about">About &amp; Sources</a></li>
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+        >
+          <span class="menu-toggle-label">Menu</span>
+          <span class="menu-toggle-bars" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <nav aria-label="Mobile navigation">
+          <ul class="mobile-nav-list">
+            <li><a href="#explore" class="mobile-nav-link" data-nav="explore">Explore</a></li>
+            <li>
+              <a href="#collection" class="mobile-nav-link" data-nav="collection">
+                My Collection <span class="nav-count" id="mobile-saved-count">0</span>
+              </a>
+            </li>
+            <li><a href="#practice" class="mobile-nav-link" data-nav="practice">Practice</a></li>
+            <li><a href="#about" class="mobile-nav-link" data-nav="about">About &amp; Sources</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="site-main" tabindex="-1">
+      <div id="app" aria-live="polite"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-col">
+          <p class="footer-title">LOKVANI · लोकवाणी</p>
+          <p class="footer-note">
+            An independent Hindi–English learning resource for learners and bilingual speakers navigating tone, register, and everyday intent.
+          </p>
+        </div>
+        <div class="footer-links" aria-label="Footer navigation">
+          <a href="#explore" data-nav="explore">Explore</a>
+          <a href="#collection" data-nav="collection">My Collection</a>
+          <a href="#practice" data-nav="practice">Practice</a>
+          <a href="#about" data-nav="about">About &amp; Sources</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

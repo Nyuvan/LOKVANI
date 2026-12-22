@@ -1,0 +1,308 @@
+[
+  {
+    "id": "friends-venting",
+    "category": "friends",
+    "categoryLabel": "Friends & casual",
+    "relationship": "Your close friend, after the Wi-Fi drops for the third time today",
+    "registerNeed": "casual",
+    "situation": "You and a close friend are about to join a call and the Wi-Fi has dropped again. You want to vent mild frustration and bond over it, the way peers do.",
+    "correctId": "are-yaar",
+    "distractorIds": ["suniyega", "shukriya-dhanyavaad", "apna-hi-ghar-samjho"],
+    "whyCorrect": "“Are yār” is peer-level venting — expressive and informal, exactly the closeness this moment needs.",
+    "distractorNotes": {
+      "suniyega": "“Suniyega” politely asks for someone’s attention. It is far too courteous and formal for venting to a close friend.",
+      "shukriya-dhanyavaad": "Formal thanks has nothing to do with this moment — nobody is being thanked.",
+      "apna-hi-ghar-samjho": "This warmly welcomes a guest into a home. It does not express frustration at all."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  },
+  {
+    "id": "friends-anxious-exam",
+    "category": "friends",
+    "categoryLabel": "Friends & casual",
+    "relationship": "Your classmate and friend, the night before an exam",
+    "registerNeed": "casual",
+    "situation": "A friend tells you they are nervous about tomorrow’s exam and keeps spiralling. You want to comfort them warmly and help them settle.",
+    "correctId": "pareshan-mat-ho",
+    "distractorIds": ["slang-abe", "ek-minute-ruko", "bas"],
+    "whyCorrect": "“Pareśān mat ho” is gentle, supportive comfort — it answers anxiety with care rather than commands.",
+    "distractorNotes": {
+      "slang-abe": "“Abe” is rough banter for very close friends. Grabbing an anxious friend that way can sound harsh, not comforting.",
+      "ek-minute-ruko": "This asks someone to pause while you check something. It gives no comfort at all.",
+      "bas": "A sharp “bas!” means “stop!” Comforting takes warmth, not a blunt stop command — save “bas, bas” for smiling at the dinner table."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  },
+  {
+    "id": "friends-weekend-plans",
+    "category": "friends",
+    "categoryLabel": "Friends & casual",
+    "relationship": "Your college friends in a group chat",
+    "registerNeed": "casual",
+    "situation": "It is Friday afternoon. In the group chat you want to ask what the plan is for tonight — where people are meeting and whether it is happening.",
+    "correctId": "slang-scene-kya-hai",
+    "distractorIds": ["shukriya-dhanyavaad", "suniyega", "slang-pakka"],
+    "whyCorrect": "“Scene kyā hai?” is the college-group way to ask whether plans are on — the question this chat is actually asking.",
+    "distractorNotes": {
+      "shukriya-dhanyavaad": "Formal thanks does not ask about plans, and would sound stiff in a peer group chat.",
+      "suniyega": "“Suniyega” politely requests attention. In a friends’ chat it is needlessly formal and asks nothing about plans.",
+      "slang-pakka": "“Pakkā?” checks whether someone is certain. It confirms a plan; it does not ask what the plan is."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  },
+  {
+    "id": "family-mealtime-call",
+    "category": "family",
+    "categoryLabel": "Family",
+    "relationship": "Your mother, on a phone call around lunchtime",
+    "registerNeed": "informal",
+    "situation": "Your mother calls at lunchtime. The natural, caring way to check in with family at mealtime is to ask whether they have eaten — it shows care, not a literal food audit.",
+    "correctId": "khana-kha-liya",
+    "distractorIds": ["slang-scene-kya-hai", "are-yaar", "shukriya-dhanyavaad"],
+    "whyCorrect": "On a family call, “khānā khā liyā?” works as “how are you doing?” — an affectionate check-in.",
+    "distractorNotes": {
+      "slang-scene-kya-hai": "Youth group-chat slang for “what’s the plan?” misses the caring, familial tone entirely.",
+      "are-yaar": "Peer venting (“oh man!”) is the wrong register for a parent and expresses no care.",
+      "shukriya-dhanyavaad": "Formal thanks would make an intimate family call sound like a transaction with a stranger."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  },
+  {
+    "id": "family-small-apology",
+    "category": "family",
+    "categoryLabel": "Family",
+    "relationship": "Your cousin, who has just spilled a little water at home",
+    "registerNeed": "polite",
+    "situation": "A cousin apologises for spilling a little water. It is a small bother — you want to accept the apology warmly and put them at ease.",
+    "correctId": "koi-baat-nahi",
+    "distractorIds": ["bas", "slang-abe", "dekh-lenge"],
+    "whyCorrect": "“Koī bāt nahīn” means “no problem, don’t apologise” — warm and unbothered, safe with family.",
+    "distractorNotes": {
+      "bas": "A sharp “bas!” sounds like “stop it!”. It would scold someone who was only saying sorry.",
+      "slang-abe": "Rough close-friend banter is too blunt here and does not accept an apology.",
+      "dekh-lenge": "“We’ll figure it out later” defers a future concern. There is nothing to figure out — an apology needs accepting, not postponing."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  },
+  {
+    "id": "family-borrow-charger",
+    "category": "family",
+    "categoryLabel": "Family",
+    "relationship": "Your sibling, asking to borrow your charger",
+    "registerNeed": "informal",
+    "situation": "Your sibling asks, “Can I borrow your charger?” You are genuinely happy to share it and want to say an enthusiastic, welcoming yes.",
+    "correctId": "bilkul",
+    "distractorIds": ["dekhte-hain", "dekh-lenge", "ho-sakta-hai"],
+    "whyCorrect": "“Bilkul!” alone means “absolutely, take it!” — decisive and welcoming, matching your intent.",
+    "distractorNotes": {
+      "dekhte-hain": "“Let’s see” keeps options open or softly avoids saying no. Your sibling asked a simple question that deserves a warm yes.",
+      "dekh-lenge": "“We’ll deal with it later” postpones. Nothing here needs postponing.",
+      "ho-sakta-hai": "“Maybe” expresses uncertainty. You are certain — hedging would tell a different story."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  },
+  {
+    "id": "classroom-projector-jugaad",
+    "category": "classroom",
+    "categoryLabel": "Classroom & college",
+    "relationship": "Your classmates, minutes before a presentation",
+    "registerNeed": "casual",
+    "situation": "The projector will not stay up, so a classmate props it on two textbooks and a mug. You want to praise the clever improvisation to the group.",
+    "correctId": "slang-jugaad",
+    "distractorIds": ["shukriya-dhanyavaad", "suniyega", "bas"],
+    "whyCorrect": "“Jugāṛ” names exactly this: a resourceful, improvised fix admired among classmates and teammates.",
+    "distractorNotes": {
+      "shukriya-dhanyavaad": "Formal thanks does not describe a clever fix — and in a formal report this whole idea would need plainer wording anyway.",
+      "suniyega": "“Excuse me” asks for attention. It praises nothing.",
+      "bas": "“That’s plenty” stops someone adding more. It neither describes nor praises the improvisation."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  },
+  {
+    "id": "classroom-professor-attention",
+    "category": "classroom",
+    "categoryLabel": "Classroom & college",
+    "relationship": "Your professor, before class begins",
+    "registerNeed": "respectful",
+    "situation": "You need to get your professor’s attention to ask a quick question before class. The wording must be clearly courteous toward a teacher.",
+    "correctId": "suniyega",
+    "distractorIds": ["slang-abe", "are-yaar", "slang-chill-kar"],
+    "whyCorrect": "“Suniyega” politely requests attention — the respectful form expected with a teacher.",
+    "distractorNotes": {
+      "slang-abe": "“Abe” is never acceptable with teachers — outside very close friendships it is widely considered rude.",
+      "are-yaar": "Peer venting (“come on, man”) is far too casual for a professor and would sound dismissive.",
+      "slang-chill-kar": "Telling a professor to “chill kar” sounds disrespectful — this register is for close friends only."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  },
+  {
+    "id": "classroom-confirm-saturday",
+    "category": "classroom",
+    "categoryLabel": "Classroom & college",
+    "relationship": "A classmate who cancelled plans last time",
+    "registerNeed": "casual",
+    "situation": "A classmate says they are coming on Saturday, but last time they cancelled at the last minute. You want to check they really mean it.",
+    "correctId": "slang-pakka",
+    "distractorIds": ["dekhte-hain", "dekh-lenge", "ho-sakta-hai"],
+    "whyCorrect": "“Pakkā?” asks directly, “are you 100% sure?” — it seeks the certainty this situation lacks.",
+    "distractorNotes": {
+      "dekhte-hain": "“Let’s see” is non-committal — it avoids an answer instead of asking for one, so it cannot pin anything down.",
+      "dekh-lenge": "“We’ll figure it out later” defers the decision. You are asking for confirmation now.",
+      "ho-sakta-hai": "“Maybe” adds uncertainty. The point of your question is to remove it."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  },
+  {
+    "id": "workplace-tight-resources",
+    "category": "workplace",
+    "categoryLabel": "Workplace",
+    "relationship": "A teammate, when only four chairs remain for five people",
+    "registerNeed": "informal",
+    "situation": "A teammate worries there are only four chairs for five people at a working lunch. You want to reassure them calmly that you will make it work.",
+    "correctId": "manage-ho-jayega",
+    "distractorIds": ["slang-timepass", "are-yaar", "slang-abe"],
+    "whyCorrect": "“Manage ho jāegā” reassures in everyday office Hinglish: we’ll make it work somehow. Natural with colleagues.",
+    "distractorNotes": {
+      "slang-timepass": "Calling the arrangement “timepass” (not serious) would dismiss a colleague’s real logistical worry.",
+      "are-yaar": "Venting frustration (“oh man!”) at a teammate’s concern does not reassure them — it adds to the stress.",
+      "slang-abe": "Rough banter toward a colleague is disrespectful outside close friendships and solves nothing."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  },
+  {
+    "id": "workplace-temporary-fix",
+    "category": "workplace",
+    "categoryLabel": "Workplace",
+    "relationship": "A client, discussing a simple temporary arrangement",
+    "registerNeed": "respectful",
+    "situation": "A client offers a small, simple arrangement for now. You want to accept it politely and constructively — good enough to get the job done, without overpromising.",
+    "correctId": "kaam-chal-jayega",
+    "distractorIds": ["chalta-hai", "slang-timepass", "bas"],
+    "whyCorrect": "“Kām cal jāegā” accepts pragmatically and appreciatively: this will do for now. Politer and more constructive than a shrug.",
+    "distractorNotes": {
+      "chalta-hai": "Close in meaning, but “it’s fine / good enough” is easygoing among friends. To a client it can sound careless rather than constructive — the respectful version is the correct answer.",
+      "slang-timepass": "“Killing time / not serious” would insult the client’s proposal.",
+      "bas": "“That’s plenty” stops someone serving or adding. It does not gratefully accept a working arrangement."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  },
+  {
+    "id": "workplace-brief-pause",
+    "category": "workplace",
+    "categoryLabel": "Workplace",
+    "relationship": "A colleague who needs the receipt right now",
+    "registerNeed": "polite",
+    "situation": "A colleague asks for a receipt and you need a moment to find it in your bag. You want to ask them, politely, to hold on briefly.",
+    "correctId": "ek-minute-ruko",
+    "distractorIds": ["abhi-aaya", "slang-abe", "slang-scene-kya-hai"],
+    "whyCorrect": "“Ek minaṭ rukiye” politely asks for a short pause — the workplace-appropriate form of “hold on a sec”.",
+    "distractorNotes": {
+      "abhi-aaya": "“Be right there!” says you are coming. You are staying put and searching your bag — different request entirely.",
+      "slang-abe": "Grabbing a colleague with “abe” is far too rough outside close friendships.",
+      "slang-scene-kya-hai": "Asking “what’s the plan?” in college slang ignores a direct workplace request."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  },
+  {
+    "id": "workplace-misunderstanding",
+    "category": "workplace",
+    "categoryLabel": "Workplace",
+    "relationship": "A colleague who has taken your comment the wrong way",
+    "registerNeed": "polite",
+    "situation": "A colleague thinks you criticised their idea. What you meant was only that the timeline needs more room. You want to clear the air right away.",
+    "correctId": "mera-matlab-woh-nahi-tha",
+    "distractorIds": ["matlab", "theek-hai", "dekhte-hain"],
+    "whyCorrect": "“Merā matlab vo nahīn thā” is the repair formula — it steps back and clarifies intent before the misunderstanding hardens.",
+    "distractorNotes": {
+      "matlab": "A sharp standalone “Matlab?!” sounds confrontational (“what are you trying to say?!”). Repair needs the full, sincere framing.",
+      "theek-hai": "“Alright, let’s drop it” closes a discussion. It leaves the misunderstanding exactly where it was.",
+      "dekhte-hain": "“Let’s see” keeps options open. It clarifies nothing about what you meant."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  },
+  {
+    "id": "respectful-guest-welcome",
+    "category": "respectful",
+    "categoryLabel": "Respectful conversations",
+    "relationship": "A guest visiting your home for the first time",
+    "registerNeed": "respectful",
+    "situation": "A guest has arrived at your home for the first time and is standing hesitantly at the door. You want to welcome them warmly so they relax.",
+    "correctId": "apna-hi-ghar-samjho",
+    "distractorIds": ["are-yaar", "slang-abe", "theek-hai"],
+    "whyCorrect": "“Apnā hī ghar samajhiye” — the polite imperative form — graciously tells a first-time guest to make themselves at home.",
+    "distractorNotes": {
+      "are-yaar": "Peer venting (“oh man!”) gives a guest no welcome at all and assumes a familiarity you do not have yet.",
+      "slang-abe": "Rough banter to a guest would be rude; this needs the warm, respectful imperative.",
+      "theek-hai": "“Alright / works for me” accepts a plan. It does not welcome anyone anywhere."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  },
+  {
+    "id": "respectful-formal-thanks",
+    "category": "respectful",
+    "categoryLabel": "Respectful conversations",
+    "relationship": "A senior colleague who did you a substantial favour",
+    "registerNeed": "formal",
+    "situation": "A senior colleague has done you a substantial favour at work. You want to thank them formally, in a way that matches the size of the favour and their seniority.",
+    "correctId": "shukriya-dhanyavaad",
+    "distractorIds": ["slang-mast", "koi-baat-nahi", "theek-hai"],
+    "whyCorrect": "“Dhanyavād / śukriyā” is the formal thank-you — proportionate to a senior colleague and a real favour.",
+    "distractorNotes": {
+      "slang-mast": "“Awesome!” praises something enthusiastically. It is slangy praise, not thanks, and too casual for seniority.",
+      "koi-baat-nahi": "This is the reply to thanks — “you’re welcome / no problem”. Saying it first reverses who is grateful.",
+      "theek-hai": "“Alright” accepts a plan. It thanks nobody."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  },
+  {
+    "id": "respectful-elder-neighbour",
+    "category": "respectful",
+    "categoryLabel": "Respectful conversations",
+    "relationship": "An elder neighbour you bump into on the street",
+    "registerNeed": "respectful",
+    "situation": "You cross paths with an elder neighbour. In many Indian neighbourhoods, a warm “where are you heading?” is friendly small talk — using the respectful form matters.",
+    "correctId": "aap-kahan-ja-rahe-hain",
+    "distractorIds": ["kya-haal-hai", "slang-abe", "are-yaar"],
+    "whyCorrect": "The “āp … rahe hain” form carries neighbourly warmth with the respect an elder is owed; the entry’s own comparison shows this tier.",
+    "distractorNotes": {
+      "kya-haal-hai": "“How’s it going?” is the breezy casual greeting. With elders the entry directs you to the “āp” forms instead.",
+      "slang-abe": "Rough banter is never for elders — it would land as disrespect, not friendliness.",
+      "are-yaar": "Peer venting assumes closeness and expresses frustration, the opposite of a respectful greeting."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  },
+  {
+    "id": "respectful-gentle-feedback",
+    "category": "respectful",
+    "categoryLabel": "Respectful conversations",
+    "relationship": "A senior colleague reviewing a draft with you",
+    "registerNeed": "polite",
+    "situation": "You need a little more time for the draft, and the request must land gently — without sounding like a blunt demand or a precise negotiation.",
+    "correctId": "thoda-sa",
+    "distractorIds": ["bas", "slang-flex-karna", "dekh-lenge"],
+    "whyCorrect": "“Thoṛā sā” softens the request into “just a little more time” — gentle and diplomatic with a senior.",
+    "distractorNotes": {
+      "bas": "“Enough / stop” is blunt. It cannot soften anything, and alone it can sound like “shut up!”",
+      "slang-flex-karna": "Teasing someone for showing off has nothing to do with politely asking for time.",
+      "dekh-lenge": "“We’ll figure it out later” defers the whole matter. Here you are making a specific, gentle request now."
+    },
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "Illustrative scenario built from the register guidance on the linked expressions; see each entry’s evidence note in Explore."
+  }
+]

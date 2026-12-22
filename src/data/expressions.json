@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "accha",
+    "hindi": "अच्छा",
+    "transliteration": "acchā",
+    "literalEnglish": "Good",
+    "idiomaticEnglish": "Okay / I see / Really? / Wait, really!",
+    "intent": "Acknowledge, express surprise, agree, or change the subject",
+    "category": "Everyday Nuance",
+    "situations": ["active listening", "surprise", "agreement", "topic shift"],
+    "register": "casual",
+    "tone": "Depends entirely on how you say it — flat means 'okay'; rising pitch means 'really?'; drawn-out means mild doubt",
+    "contextualMeaning": "Its meaning changes depending on how you say it. In conversation, it rarely means 'good' — it works like 'okay', 'I see', or 'wait, really?'.",
+    "exampleConversation": "A: “I missed the 8 AM train.” — B: “Acchā? Then how did you get here?”",
+    "whenToUse": "Say it while listening to show you are following along, when reacting to news, or to smoothly wrap up a point.",
+    "whenToAvoid": "Avoid giving a short, flat 'acchā' to elders or in formal meetings, where a fuller 'jī, samajh gayā/gayī' ('yes, I understand') sounds warmer and more respectful.",
+    "linguisticNote": "Discourse marker whose pragmatic meaning shifts with pitch contour and vowel length (see Shapiro, Modern Standard Hindi).",
+    "comparisons": [
+      {
+        "register": "casual",
+        "hindi": "अच्छा, फिर क्या हुआ?",
+        "transliteration": "Acchā, phir kyā huā?",
+        "english": "Oh really, then what happened?",
+        "context": "With a friend, a rising tone shows genuine curiosity."
+      },
+      {
+        "register": "polite",
+        "hindi": "जी अच्छा, मैं देख लेता हूँ।",
+        "transliteration": "Jī acchā, main dekh letā hūn.",
+        "english": "Alright, I'll take a look.",
+        "context": "Adding 'jī' makes it a polite 'alright' for a colleague or shopkeeper."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Acchā, let's check that once.",
+        "transliteration": "Acchā, let's check that once.",
+        "english": "Got it, let's check that.",
+        "context": "Common bilingual opener to move into action."
+      }
+    ],
+    "codeSwitchNote": "Often opens English sentences in Indian bilingual speech ('Acchā, so what's the plan?') to signal you are listening or pivoting.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "General pattern documented in standard Hindi reference grammars (e.g., Snell & Weightman, Teach Yourself Hindi); dialogue examples are illustrative.",
+    "atlasTags": ["contextual-hindi", "code-switching", "conversational-intent"]
+  },
+  {
+    "id": "theek-hai",
+    "hindi": "ठीक है",
+    "transliteration": "ṭhīk hai",
+    "literalEnglish": "It is right / fine",
+    "idiomaticEnglish": "Alright / Works for me / Let's leave it at that",
+    "intent": "Accept a plan, end a discussion, or give lukewarm agreement",
+    "category": "Agreement & Softening",
+    "situations": ["making plans", "ending a call", "reluctant agreement"],
+    "register": "casual",
+    "tone": "Neutral when confirming plans; slightly reluctant if said flatly after a disagreement",
+    "contextualMeaning": "Can mean 'sounds good, works for me' or 'fine, let's just move on'. People often say it right before hanging up the phone.",
+    "exampleConversation": "A: “Let's meet at five near the metro.” — B: “Ṭhīk hai, see you there.”",
+    "whenToUse": "Use when confirming a time, agreeing to a plan, or wrapping up a call.",
+    "whenToAvoid": "Don't mistake a flat 'ṭhīk hai' after an argument for enthusiastic agreement — it usually means 'let's drop it for now'.",
+    "linguisticNote": "Functions as both an affirmative predicate and a conversation-closing marker.",
+    "comparisons": [
+      {
+        "register": "casual",
+        "hindi": "ठीक है, पाँच बजे मिलते हैं।",
+        "transliteration": "Ṭhīk hai, pāṅc baje milte hain.",
+        "english": "Alright, let's meet at five.",
+        "context": "Simple, friendly confirmation."
+      },
+      {
+        "register": "polite",
+        "hindi": "जी ठीक है, जैसा आप कहें।",
+        "transliteration": "Jī ṭhīk hai, jaisā āp kahen.",
+        "english": "Certainly, whatever works best for you.",
+        "context": "Respectful agreement with a host, client, or elder."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Ṭhīk hai, I'll ping you.",
+        "transliteration": "Ṭhīk hai, I'll ping you.",
+        "english": "Sounds good, I'll message you.",
+        "context": "Everyday bilingual sign-off."
+      }
+    ],
+    "codeSwitchNote": "Often pairs with English wrap-ups ('Ṭhīk hai, see you') to soften an abrupt ending.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Core everyday Hindi expression; prosodic contrast between warm agreement and reluctant closure is widely noted in spoken usage.",
+    "atlasTags": ["contextual-hindi", "conversational-intent", "formal-vs-casual"]
+  },
+  {
+    "id": "bas",
+    "hindi": "बस",
+    "transliteration": "bas",
+    "literalEnglish": "Enough / Stop",
+    "idiomaticEnglish": "That's plenty / Just / That's all",
+    "intent": "Stop someone politely (like serving food), keep a request small, or say 'that's enough'",
+    "category": "Requests & Politeness",
+    "situations": ["dining & hospitality", "setting a limit", "minimizing a request"],
+    "register": "casual",
+    "tone": "Warm when smiling at the table; firm if repeated quickly ('bas, bas!')",
+    "contextualMeaning": "At a meal, 'bas' means 'that's plenty, thank you'. Before a number or action, it means 'just' or 'only' ('bas do minute' — just two minutes).",
+    "exampleConversation": "Host: “Have one more roti.” — Guest (smiling): “Bas, bas, my plate is full!”",
+    "whenToUse": "Use at the dinner table when someone is serving you more food, or to reassure someone a favor won't take long.",
+    "whenToAvoid": "A sharp, standalone 'bas!' without a smile can sound like 'stop it!' or 'shut up!'.",
+    "linguisticNote": "Restrictive particle and interjection; meaning shifts from 'only/just' (pre-nominal) to 'enough' (standalone).",
+    "comparisons": [
+      {
+        "register": "polite",
+        "hindi": "बस इतना ही, धन्यवाद।",
+        "transliteration": "Bas itnā hī, dhanyavād.",
+        "english": "Just this much is plenty, thank you.",
+        "context": "Polite way to stop a host from adding more food."
+      },
+      {
+        "register": "casual",
+        "hindi": "बस पाँच मिनट में आ रहा हूँ।",
+        "transliteration": "Bas pāṅc minaṭ men ā rahā hūn.",
+        "english": "I'll be there in just five minutes.",
+        "context": "Makes a short wait sound smaller."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Bas one last thing.",
+        "transliteration": "Bas one last thing.",
+        "english": "Just one last thing.",
+        "context": "Used in meetings or chats to signal you're almost done."
+      }
+    ],
+    "codeSwitchNote": "'Bas' frequently comes right before English phrases ('Bas, two minutes', 'Bas, I'm done') to mean 'just' or 'that's all'.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Standard Hindi/Urdu lexical item documented across introductory grammars; bilingual example is illustrative.",
+    "atlasTags": ["contextual-hindi", "code-switching", "conversational-intent"]
+  },
+  {
+    "id": "chalta-hai",
+    "hindi": "चलता है",
+    "transliteration": "caltā hai",
+    "literalEnglish": "It walks / runs",
+    "idiomaticEnglish": "It's fine / No big deal / We can live with it",
+    "intent": "Downplay a small mistake, reassure someone, or accept something imperfect",
+    "category": "Daily Friction & Boundaries",
+    "situations": ["reassuring someone", "minor mistake", "pragmatic compromise"],
+    "register": "casual",
+    "tone": "Easygoing and forgiving (or sarcastic if someone says 'sab caltā hai' about sloppy work)",
+    "contextualMeaning": "Means 'that's good enough, don't stress about it'. People say it to put someone at ease after a minor slip-up.",
+    "exampleConversation": "A: “Sorry, I spilled a little water.” — B: “Are, itnā to caltā hai!”",
+    "whenToUse": "Use when a friend apologizes for a small delay or minor mistake and you want them to relax.",
+    "whenToAvoid": "Avoid in serious professional or safety situations where 'good enough' sounds careless.",
+    "linguisticNote": "Idiomatic extension of calnā ('to move/function') meaning 'to pass as acceptable'.",
+    "comparisons": [
+      {
+        "register": "casual",
+        "hindi": "अरे कोई बात नहीं, इतना तो चलता है।",
+        "transliteration": "Are koī bāt nahīn, itnā to caltā hai.",
+        "english": "Oh no worries, that much is totally fine.",
+        "context": "Reassuring someone after a small slip-up."
+      },
+      {
+        "register": "polite",
+        "hindi": "कोई बात नहीं, काम चल जाएगा।",
+        "transliteration": "Koī bāt nahīn, kām cal jāegā.",
+        "english": "No problem, this will work for now.",
+        "context": "Polite workplace phrasing for accepting a temporary fix."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Caltā hai, don't overthink it.",
+        "transliteration": "Caltā hai, don't overthink it.",
+        "english": "It's fine, don't overthink it.",
+        "context": "Friendly bilingual reassurance."
+      }
+    ],
+    "codeSwitchNote": "Often used as a quick Hindi reassurance before switching to English.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Common colloquial idiom in spoken Hindi; bilingual dialogue is illustrative.",
+    "atlasTags": ["contextual-hindi", "conversational-intent"]
+  },
+  {
+    "id": "dekh-lenge",
+    "hindi": "देख लेंगे",
+    "transliteration": "dekh lenge",
+    "literalEnglish": "We will see",
+    "idiomaticEnglish": "We'll figure it out / We'll deal with it later",
+    "intent": "Calm someone down about the future, or put off a decision",
+    "category": "Time & Commitments",
+    "situations": ["uncertainty", "reassurance", "soft deferral"],
+    "register": "casual",
+    "tone": "Calm and optimistic with friends; can sound evasive if someone wants a firm answer",
+    "contextualMeaning": "Usually reassuring: 'don't worry right now, we'll handle it when the time comes'. Sometimes used to avoid committing on the spot.",
+    "exampleConversation": "A: “What if it rains on Sunday?” — B: “Abhī tension mat lo, dekh lenge.”",
+    "whenToUse": "Use with friends or family when worrying ahead of time isn't helping.",
+    "whenToAvoid": "Avoid with someone waiting on a firm deadline or commitment—it can sound like you're brushing them off.",
+    "linguisticNote": "Compound verb dekh lenā ('to see/take care of') in first-person plural future.",
+    "comparisons": [
+      {
+        "register": "casual",
+        "hindi": "अभी टेंशन मत लो, बाद में देख लेंगे।",
+        "transliteration": "Abhī ṭenśan mat lo, bād men dekh lenge.",
+        "english": "Don't stress right now, we'll figure it out later.",
+        "context": "Note how English 'tension' is used naturally inside casual Hindi."
+      },
+      {
+        "register": "polite",
+        "hindi": "हम इस पर बाद में विचार कर लेंगे।",
+        "transliteration": "Ham is par bād men vicār kar lenge.",
+        "english": "We will consider this later.",
+        "context": "Formal phrasing for a meeting or email."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Let's ship it, bākī dekh lenge.",
+        "transliteration": "Let's ship it, bākī dekh lenge.",
+        "english": "Let's ship it, we'll handle the rest later.",
+        "context": "Illustrative urban team Hinglish."
+      }
+    ],
+    "codeSwitchNote": "'Bākī dekh lenge' ('we'll handle the rest') often attaches to English action plans.",
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "The core idiom dekh lenā is standard Hindi; the workplace code-switched examples are illustrative.",
+    "atlasTags": ["contextual-hindi", "code-switching", "conversational-intent"]
+  },
+  {
+    "id": "koi-baat-nahi",
+    "hindi": "कोई बात नहीं",
+    "transliteration": "koī bāt nahīn",
+    "literalEnglish": "There is no matter",
+    "idiomaticEnglish": "No worries / It's totally fine / You're welcome",
+    "intent": "Accept an apology, brush off a small bother, or reply to 'thank you'",
+    "category": "Greetings & Warmth",
+    "situations": ["accepting an apology", "responding to thanks", "reassurance"],
+    "register": "polite",
+    "tone": "Warm, gracious, unbothered",
+    "contextualMeaning": "Works both as 'no problem, don't apologize' and as a warm 'you're welcome' when someone thanks you.",
+    "exampleConversation": "A: “Sorry I'm ten minutes late!” — B: “Koī bāt nahīn, I just got here too.”",
+    "whenToUse": "Safe in almost any situation—from a stranger bumping into you to a close friend.",
+    "whenToAvoid": "If someone is sharing serious bad news or grief, 'koī bāt nahīn' can sound dismissive; acknowledge how they feel instead.",
+    "linguisticNote": "Among peers, 'bāt' is often dropped to form the clipped casual variant 'koī nahīn'.",
+    "comparisons": [
+      {
+        "register": "casual",
+        "hindi": "अरे कोई नहीं, होता है।",
+        "transliteration": "Are koī nahīn, hotā hai.",
+        "english": "Hey no worries, it happens.",
+        "context": "Shorter casual version ('koī nahīn') between friends."
+      },
+      {
+        "register": "polite",
+        "hindi": "जी, कोई बात नहीं।",
+        "transliteration": "Jī, koī bāt nahīn.",
+        "english": "Not at all, it's completely fine.",
+        "context": "Polite, composed reply to an apology."
+      },
+      {
+        "register": "formal",
+        "hindi": "इसमें क्षमा की कोई आवश्यकता नहीं है।",
+        "transliteration": "Ismen kṣamā kī koī āvaśyakatā nahīn hai.",
+        "english": "There is no need for an apology.",
+        "context": "Very formal or written Hindi."
+      }
+    ],
+    "codeSwitchNote": "Often shortened to 'koī nahīn' in fast speech or blended as 'koī bāt nahīn, happens'.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Standard everyday Hindi phrase; clipped 'koī nahīn' is common in informal urban speech.",
+    "atlasTags": ["formal-vs-casual", "variation", "conversational-intent"]
+  },
+  {
+    "id": "zara-batana",
+    "hindi": "ज़रा बताना",
+    "transliteration": "zarā batānā",
+    "literalEnglish": "Tell a little",
+    "idiomaticEnglish": "Could you let me know? / Mind telling me?",
+    "intent": "Ask a quick question politely without sounding demanding",
+    "category": "Requests & Politeness",
+    "situations": ["asking for help", "asking directions", "checking in"],
+    "register": "casual",
+    "tone": "Softened and friendly",
+    "contextualMeaning": "'Zarā' literally means 'a little', and works like 'just' or 'quickly' in English to make a request sound gentler.",
+    "exampleConversation": "A: “Zarā batānā, which bus goes to the market?” — B: “Number 42 from across the road.”",
+    "whenToUse": "Use with friends, peers, or younger people when asking a quick question.",
+    "whenToAvoid": "With elders or strangers in formal settings, change 'batānā' to 'batāiye' or 'batāiyegā' to show respect.",
+    "linguisticNote": "Politeness grading in Hindi imperatives: -nā (casual/familiar) vs -o (tum) vs -iye / -iyegā (āp).",
+    "comparisons": [
+      {
+        "register": "casual",
+        "hindi": "ज़रा बताना, मीटिंग कितने बजे है?",
+        "transliteration": "Zarā batānā, mīṭing kitne baje hai?",
+        "english": "Hey, mind telling me what time the meeting is?",
+        "context": "Friendly peer check-in."
+      },
+      {
+        "register": "polite",
+        "hindi": "ज़रा बताइएगा, स्टेशन किस तरफ़ है?",
+        "transliteration": "Zarā batāiyegā, sṭeśan kis taraf hai?",
+        "english": "Excuse me, could you tell me which way the station is?",
+        "context": "The '-iyegā' ending makes it clearly courteous for strangers."
+      },
+      {
+        "register": "formal",
+        "hindi": "कृपया इस विषय में जानकारी दें।",
+        "transliteration": "Kṛpayā is viṣay men jānkārī den.",
+        "english": "Please provide information regarding this matter.",
+        "context": "Official or written Hindi."
+      }
+    ],
+    "codeSwitchNote": "English nouns ('meeting', 'station', 'location') fit naturally into this frame.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Imperative politeness scaling (-nā / -o / -iye / -iyegā) is documented in standard Hindi grammars (Snell & Weightman).",
+    "atlasTags": ["formal-vs-casual", "conversational-intent", "variation"]
+  },
+  {
+    "id": "aap-kahan-ja-rahe-hain",
+    "hindi": "आप कहाँ जा रहे हैं / तुम कहाँ जा रहे हो",
+    "transliteration": "āp kahān jā rahe hain / tum kahān jā rahe ho",
+    "literalEnglish": "Where are you going?",
+    "idiomaticEnglish": "Heading out? / Where are you off to?",
+    "intent": "Make friendly small talk when bumping into someone",
+    "category": "Greetings & Warmth",
+    "situations": ["neighborly small talk", "pronominal register", "bumping into someone"],
+    "register": "polite",
+    "tone": "Neighborly and friendly; respectful with 'āp'",
+    "contextualMeaning": "In many Indian neighborhoods, asking 'where are you going?' when crossing paths is just a warm way of saying hello—not nosy interrogation.",
+    "exampleConversation": "Neighbor: “Āp kahān jā rahe hain?” — You: “Just to pick up groceries!”",
+    "whenToUse": "Use 'āp' with elders, colleagues, or neighbors; use 'tum' with friends and siblings.",
+    "whenToAvoid": "Avoid 'tū' unless speaking to a very close childhood friend or a young child—using 'tū' with others can sound rude.",
+    "linguisticNote": "Illustrates Hindi's three second-person pronoun tiers (tū / tum / āp) with matching verb agreement.",
+    "comparisons": [
+      {
+        "register": "polite",
+        "hindi": "आप कहाँ जा रहे हैं?",
+        "transliteration": "Āp kahān jā rahe hain?",
+        "english": "Where are you heading?",
+        "context": "Respectful 'āp' with plural verb ending."
+      },
+      {
+        "register": "casual",
+        "hindi": "तुम कहाँ जा रहे हो?",
+        "transliteration": "Tum kahān jā rahe ho?",
+        "english": "Where are you off to?",
+        "context": "Warm, familiar 'tum' between friends."
+      },
+      {
+        "register": "intimate",
+        "hindi": "तू कहाँ जा रहा है?",
+        "transliteration": "Tū kahān jā rahā hai?",
+        "english": "Where are you going?",
+        "context": "Intimate 'tū' — affectionate with close friends, disrespectful if misapplied."
+      }
+    ],
+    "codeSwitchNote": "Bilingual speakers often mix 'Āp kī flight kab hai?' ('When is your flight?').",
+    "evidenceStatus": "documented",
+    "evidenceNote": "The tū / tum / āp pronoun system and its social rules are foundational in Hindi grammar and sociolinguistics.",
+    "atlasTags": ["formal-vs-casual", "variation", "conversational-intent"]
+  },
+  {
+    "id": "khana-kha-liya",
+    "hindi": "खाना खा लिया?",
+    "transliteration": "khānā khā liyā?",
+    "literalEnglish": "Have you eaten food?",
+    "idiomaticEnglish": "Have you eaten? / How are you doing?",
+    "intent": "Show care and check in on someone's wellbeing",
+    "category": "Greetings & Warmth",
+    "situations": ["caring check-in", "family calls", "hospitality"],
+    "register": "casual",
+    "tone": "Affectionate, caring, warm",
+    "contextualMeaning": "In close relationships, asking if someone has eaten is a primary way of saying 'I care about you' or 'How is your day going?'.",
+    "exampleConversation": "Mom on phone: “Hello, khānā khā liyā?” — You: “Yes, just finished lunch!”",
+    "whenToUse": "Use on calls with family, partners, or close friends around mealtime.",
+    "whenToAvoid": "In formal business meetings, stick to 'kaise hain āp?' ('how are you?').",
+    "linguisticNote": "Phatic greeting of care; in Hinglish, English meal nouns pair with Hindi light verbs ('lunch kar liyā?').",
+    "comparisons": [
+      {
+        "register": "casual",
+        "hindi": "खाना खा लिया?",
+        "transliteration": "Khānā khā liyā?",
+        "english": "Have you eaten yet?",
+        "context": "Direct, affectionate check-in."
+      },
+      {
+        "register": "polite",
+        "hindi": "क्या आपने खाना खा लिया?",
+        "transliteration": "Kyā āpne khānā khā liyā?",
+        "english": "Have you had your meal?",
+        "context": "Polite phrasing for guests or elders."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Lunch kar liyā?",
+        "transliteration": "Lunch kar liyā?",
+        "english": "Did you have lunch?",
+        "context": "Everyday office or friend Hinglish."
+      }
+    ],
+    "codeSwitchNote": "'Lunch kar liyā?' and 'Dinner ho gayā?' show how English nouns pair with Hindi verbs.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Asking about meals as a greeting of care is widely noted across South Asian languages; Hinglish examples are illustrative.",
+    "atlasTags": ["conversational-intent", "code-switching", "formal-vs-casual"]
+  },
+  {
+    "id": "are-yaar",
+    "hindi": "अरे यार",
+    "transliteration": "are yār",
+    "literalEnglish": "Oh friend",
+    "idiomaticEnglish": "Come on, man / Oh no / Seriously?",
+    "intent": "Express mild frustration, surprise, or friendly closeness",
+    "category": "Everyday Nuance",
+    "situations": ["venting to a friend", "camaraderie", "minor annoyance"],
+    "register": "casual",
+    "tone": "Expressive, informal, peer-level",
+    "contextualMeaning": "'Yār' literally means friend, but 'are yār' works like 'oh man!' or 'come on!'—people even say it to themselves when they drop their keys.",
+    "exampleConversation": "A: “The Wi-Fi went down again.” — B: “Are yār, right before the call!”",
+    "whenToUse": "Use with friends, peers, or close coworkers to share frustration or excitement.",
+    "whenToAvoid": "Avoid with elders, unfamiliar managers, or formal clients—it sounds too casual.",
+    "linguisticNote": "High-frequency discourse tag borrowed into Indian English / Hinglish.",
+    "comparisons": [
+      {
+        "register": "casual",
+        "hindi": "अरे यार, फिर से ट्रैफ़िक मिल गया।",
+        "transliteration": "Are yār, phir se ṭraifik mil gayā.",
+        "english": "Ugh man, stuck in traffic again.",
+        "context": "Venting to a friend."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Yār, that's actually so good.",
+        "transliteration": "Yār, that's actually so good.",
+        "english": "Man, that's actually so good.",
+        "context": "Common Hinglish opener in peer conversation."
+      },
+      {
+        "register": "polite",
+        "hindi": "अरे, यह तो बड़ी परेशानी हो गई।",
+        "transliteration": "Are, yah to baṛī pareśānī ho gaī.",
+        "english": "Oh dear, that's become quite a hassle.",
+        "context": "Dropping 'yār' keeps it polite without sounding overly familiar."
+      }
+    ],
+    "codeSwitchNote": "'Yār' is one of the most common Hindi words slipped into Indian English sentences.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Widely documented in studies of Hinglish and Indian English discourse particles (e.g., Kachru).",
+    "atlasTags": ["code-switching", "contextual-hindi", "formal-vs-casual"]
+  },
+  {
+    "id": "dekhte-hain",
+    "hindi": "देखते हैं",
+    "transliteration": "dekhte hain",
+    "literalEnglish": "We are looking / We see",
+    "idiomaticEnglish": "Let's see / Probably not right now / I'll think about it",
+    "intent": "Keep options open or give a polite, indirect 'no'",
+    "category": "Time & Commitments",
+    "situations": ["indirect refusal", "tentative plans", "keeping options open"],
+    "register": "polite",
+    "tone": "Gentle and non-committal",
+    "contextualMeaning": "Often used as a polite way to avoid saying a blunt 'no' to an invitation or request, so nobody feels awkward.",
+    "exampleConversation": "A: “Are you coming to the party tonight?” — B: “Dekhte hain, I have a lot of work pending.”",
+    "whenToUse": "Use when you genuinely need time to decide, or when a flat 'no' would feel too harsh.",
+    "whenToAvoid": "If someone needs a real headcount or firm answer, follow up with a clear yes/no so they aren't left hanging.",
+    "linguisticNote": "Indirect refusal / face-saving deferral strategy in Hindi pragmatics.",
+    "comparisons": [
+      {
+        "register": "casual",
+        "hindi": "हाँ, देखते हैं शाम को।",
+        "transliteration": "Hān, dekhte hain śām ko.",
+        "english": "Yeah, let's see in the evening.",
+        "context": "Tentative plan with a friend."
+      },
+      {
+        "register": "polite",
+        "hindi": "जी, समय मिला तो देखते हैं।",
+        "transliteration": "Jī, samay milā to dekhte hain.",
+        "english": "If time permits, we'll see.",
+        "context": "Polite, non-committal decline."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Dekhte hain, I'll let you know by evening.",
+        "transliteration": "Dekhte hain, I'll let you know by evening.",
+        "english": "Let's see, I'll let you know by evening.",
+        "context": "Pairs a soft Hindi opener with a clearer English deadline."
+      }
+    ],
+    "codeSwitchNote": "Bilingual speakers often add an English time boundary after 'dekhte hain' when they want to stay warm but clear.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Indirect deferral via 'dekhte hain' is a well-known conversational pattern in spoken Hindi.",
+    "atlasTags": ["conversational-intent", "contextual-hindi"]
+  },
+  {
+    "id": "matlab",
+    "hindi": "मतलब",
+    "transliteration": "matlab",
+    "literalEnglish": "Meaning / Purpose",
+    "idiomaticEnglish": "I mean / You mean / So you're saying...",
+    "intent": "Clarify a point, ask what someone means, or rephrase your thought",
+    "category": "Everyday Nuance",
+    "situations": ["clarification", "rephrasing", "questioning intent"],
+    "register": "casual",
+    "tone": "Curious or clarifying; sharp if said alone as 'Matlab?!'",
+    "contextualMeaning": "As a noun it means 'meaning', but in conversation it works just like 'I mean...' or 'so you're saying...'.",
+    "exampleConversation": "A: “The office is closed tomorrow.” — B: “Matlab, we don't have to go in?”",
+    "whenToUse": "Use to double-check what someone meant or to rephrase your own point.",
+    "whenToAvoid": "A sharp standalone 'Matlab?!' can sound confrontational ('What are you trying to say?!').",
+    "linguisticNote": "Grammaticalized noun functioning as a reformulation/clarification discourse marker.",
+    "comparisons": [
+      {
+        "register": "casual",
+        "hindi": "मतलब, तुम कल नहीं आ रहे?",
+        "transliteration": "Matlab, tum kal nahīn ā rahe?",
+        "english": "Wait, so you're not coming tomorrow?",
+        "context": "Double-checking what someone implied."
+      },
+      {
+        "register": "polite",
+        "hindi": "मेरा मतलब है कि हम कल बात कर सकते हैं।",
+        "transliteration": "Merā matlab hai ki ham kal bāt kar sakte hain.",
+        "english": "What I mean is that we can talk tomorrow.",
+        "context": "Full polite framing."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Matlab, it depends on the timeline.",
+        "transliteration": "Matlab, it depends on the timeline.",
+        "english": "I mean, it depends on the timeline.",
+        "context": "Natural Hinglish filler."
+      }
+    ],
+    "codeSwitchNote": "Frequently replaces 'I mean' at the start of English sentences.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Standard Hindi lexical item whose conversational 'I mean' role is common across spoken Hindi and Hinglish.",
+    "atlasTags": ["contextual-hindi", "code-switching", "conversational-intent"]
+  },
+  {
+    "id": "ek-minute-ruko",
+    "hindi": "एक मिनट रुकिए / एक सेकंड",
+    "transliteration": "ek minaṭ rukiye / ek sekanḍ",
+    "literalEnglish": "Wait one minute",
+    "idiomaticEnglish": "Hold on a sec / Bear with me",
+    "intent": "Ask someone to pause briefly while you check or finish something",
+    "category": "Requests & Politeness",
+    "situations": ["buying time", "interruptions", "phone calls"],
+    "register": "polite",
+    "tone": "Polite with 'rukiye'; quick and casual with 'ruko'",
+    "contextualMeaning": "Even in pure Hindi, people almost always use the English words 'minute' and 'second' here instead of formal Hindi time words.",
+    "exampleConversation": "A: “Do you have the receipt?” — B: “Ek minaṭ rukiye, let me check my bag.”",
+    "whenToUse": "Use 'rukiye' with strangers, customers, or elders; use 'ruko' with friends.",
+    "whenToAvoid": "Avoid 'ruk!' (the bare verb) unless shouting a warning—it sounds harsh.",
+    "linguisticNote": "Combines entrenched English time-unit loanwords ('minute', 'second') with imperative register grading.",
+    "comparisons": [
+      {
+        "register": "polite",
+        "hindi": "एक मिनट रुकिए, मैं अभी चेक करती हूँ।",
+        "transliteration": "Ek minaṭ rukiye, main abhī cek kartī hūn.",
+        "english": "One moment please, I'll check right away.",
+        "context": "Polite service or workplace interaction."
+      },
+      {
+        "register": "casual",
+        "hindi": "एक सेकंड रुक, आता हूँ।",
+        "transliteration": "Ek sekanḍ ruk, ātā hūn.",
+        "english": "Hold on a sec, coming.",
+        "context": "Quick call-out to a close friend."
+      },
+      {
+        "register": "formal",
+        "hindi": "कृपया थोड़ी प्रतीक्षा करें।",
+        "transliteration": "Kṛpayā thoṛī pratīkṣā karen.",
+        "english": "Please wait a moment.",
+        "context": "Formal announcements or automated phone messages."
+      }
+    ],
+    "codeSwitchNote": "English words like 'minute', 'second', and 'check' are completely natural in everyday Hindi.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Standard imperative forms and well-attested borrowing of English time units in spoken Hindi.",
+    "atlasTags": ["formal-vs-casual", "code-switching", "variation"]
+  },
+  {
+    "id": "bilkul",
+    "hindi": "बिल्कुल",
+    "transliteration": "bilkul",
+    "literalEnglish": "Completely / Wholly",
+    "idiomaticEnglish": "Absolutely / Definitely / Not at all (with nahīn)",
+    "intent": "Say 'yes, definitely!' or 'no, not at all!' strongly",
+    "category": "Agreement & Softening",
+    "situations": ["strong agreement", "reassurance", "emphatic denial"],
+    "register": "polite",
+    "tone": "Confident and clear",
+    "contextualMeaning": "By itself, 'bilkul' means 'absolutely yes!'. When paired with 'nahīn' ('bilkul nahīn'), it flips to 'not at all / no way'.",
+    "exampleConversation": "A: “Can I borrow your charger?” — B: “Bilkul, take it!”",
+    "whenToUse": "Use when you want to sound welcoming, decisive, or reassuring.",
+    "whenToAvoid": "Listen closely for 'nahīn' right after it—'bilkul' and 'bilkul nahīn' mean exact opposites.",
+    "linguisticNote": "Polarity-sensitive adverb of Perso-Arabic origin.",
+    "comparisons": [
+      {
+        "register": "polite",
+        "hindi": "जी बिल्कुल, हम ज़रूर आएँगे।",
+        "transliteration": "Jī bilkul, ham zarūr āenge.",
+        "english": "Yes, absolutely—we will definitely come.",
+        "context": "Warmly accepting an invitation."
+      },
+      {
+        "register": "casual",
+        "hindi": "अरे नहीं यार, बिल्कुल नहीं।",
+        "transliteration": "Are nahīn yār, bilkul nahīn.",
+        "english": "Oh no man, not at all.",
+        "context": "Strong casual reassurance."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Bilkul, that makes total sense.",
+        "transliteration": "Bilkul, that makes total sense.",
+        "english": "Totally, that makes complete sense.",
+        "context": "Strong agreement in bilingual discussion."
+      }
+    ],
+    "codeSwitchNote": "Often used like 'totally' or '100%' at the start of English replies.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Standard Hindi/Urdu adverb documented in general dictionaries and grammars.",
+    "atlasTags": ["contextual-hindi", "code-switching", "formal-vs-casual"]
+  },
+  {
+    "id": "manage-ho-jayega",
+    "hindi": "मैनेज हो जाएगा",
+    "transliteration": "mainedj ho jāegā",
+    "literalEnglish": "Manage will happen",
+    "idiomaticEnglish": "We'll make it work / We'll manage somehow",
+    "intent": "Reassure someone when space, time, or resources are tight",
+    "category": "Code-Switching & Hinglish",
+    "situations": ["problem solving", "hosting guests", "team coordination"],
+    "register": "code-switched",
+    "tone": "Resourceful, reassuring, informal to semi-formal",
+    "contextualMeaning": "Takes the English word 'manage' and pairs it with Hindi 'ho jāegā' ('will happen'), which feels calmer and less stressful than saying 'we will manage it'.",
+    "exampleConversation": "A: “There are only four chairs for five people.” — B: “Koi bāt nahīn, manage ho jāegā.”",
+    "whenToUse": "Very natural in urban India across offices, families, and travel plans.",
+    "whenToAvoid": "In formal written Hindi or with people who prefer pure Hindi, say 'prabandh ho jāegā' or 'sambhal jāegā'.",
+    "linguisticNote": "Productive bilingual conjunct-verb pattern: English verb/noun stem + Hindi light verb (karnā / honā).",
+    "comparisons": [
+      {
+        "register": "code-switched",
+        "hindi": "चिंता मत करो, मैनेज हो जाएगा।",
+        "transliteration": "Cintā mat karo, mainedj ho jāegā.",
+        "english": "Don't worry, we'll manage somehow.",
+        "context": "Everyday Hinglish reassurance."
+      },
+      {
+        "register": "polite",
+        "hindi": "आप परेशान न हों, सब संभल जाएगा।",
+        "transliteration": "Āp pareśān na hon, sab sambhal jāegā.",
+        "english": "Please don't worry, everything will be taken care of.",
+        "context": "Pure Hindi equivalent."
+      },
+      {
+        "register": "casual",
+        "hindi": "हो जाएगा यार, एडजस्ट कर लेंगे।",
+        "transliteration": "Ho jāegā yār, eḍjasṭ kar lenge.",
+        "english": "It'll work out, we'll adjust.",
+        "context": "Uses 'adjust kar lenā'—another very common Hinglish pairing."
+      }
+    ],
+    "codeSwitchNote": "Shows the core Hinglish pattern of pairing English action words with Hindi 'karnā' (to do) or 'honā' (to happen).",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Bilingual conjunct verbs (English stem + Hindi light verb) are documented in Hindi–English code-switching literature (e.g., Kachru); examples are illustrative.",
+    "atlasTags": ["code-switching", "variation"]
+  },
+  {
+    "id": "apna-hi-ghar-samjho",
+    "hindi": "अपना ही घर समझिए",
+    "transliteration": "apnā hī ghar samajhiye",
+    "literalEnglish": "Consider it your own home",
+    "idiomaticEnglish": "Make yourself at home",
+    "intent": "Welcome a guest warmly so they feel comfortable",
+    "category": "Gratitude & Hospitality",
+    "situations": ["hosting guests", "first visit", "warm welcome"],
+    "register": "polite",
+    "tone": "Warm, gracious, hospitable",
+    "contextualMeaning": "Tells guests to relax and feel comfortable—though on a first visit, polite guests still wait to be offered things rather than helping themselves right away.",
+    "exampleConversation": "Host: “Āiye, āiye, apnā hī ghar samajhiye!” — Guest: “Thank you, so kind of you.”",
+    "whenToUse": "Use when welcoming someone into your home or office for the first time.",
+    "whenToAvoid": "Don't use in quick transactional visits (like a delivery); save it for real guests.",
+    "linguisticNote": "Reflexive possessive 'apnā' + emphatic particle 'hī' + polite imperative 'samajhiye'.",
+    "comparisons": [
+      {
+        "register": "polite",
+        "hindi": "आइए, अपना ही घर समझिए।",
+        "transliteration": "Āiye, apnā hī ghar samajhiye.",
+        "english": "Come in, please make yourself at home.",
+        "context": "Standard warm host greeting."
+      },
+      {
+        "register": "casual",
+        "hindi": "अरे बैठ ना, अपना ही घर समझ।",
+        "transliteration": "Are baiṭh nā, apnā hī ghar samajh.",
+        "english": "Hey sit down, treat it like your own place.",
+        "context": "Playful, close-friend phrasing."
+      },
+      {
+        "register": "formal",
+        "hindi": "कृपया सहज होकर बैठें।",
+        "transliteration": "Kṛpayā sahaj hokar baiṭhen.",
+        "english": "Please make yourself comfortable.",
+        "context": "Formal host phrasing."
+      }
+    ],
+    "codeSwitchNote": "Often followed in urban homes by 'Kuch lenge? Tea, coffee, water?'",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Traditional Hindi hospitality expression with standard register variants.",
+    "atlasTags": ["formal-vs-casual", "conversational-intent"]
+  },
+  {
+    "id": "mera-matlab-woh-nahi-tha",
+    "hindi": "मेरा मतलब वो नहीं था",
+    "transliteration": "merā matlab vo nahīn thā",
+    "literalEnglish": "My meaning was not that",
+    "idiomaticEnglish": "That's not what I meant / I didn't mean it like that",
+    "intent": "Clear up a misunderstanding and calm things down",
+    "category": "Daily Friction & Boundaries",
+    "situations": ["repairing a misunderstanding", "de-escalation", "clarifying tone"],
+    "register": "polite",
+    "tone": "Sincere and apologetic",
+    "contextualMeaning": "Helps you step back and explain your real intention when someone takes a comment the wrong way.",
+    "exampleConversation": "A: “Did you think my idea was bad?” — B: “Nahi, merā matlab vo nahīn thā! I just meant we need more time.”",
+    "whenToUse": "Use right away when you notice someone misunderstood your tone or words.",
+    "whenToAvoid": "Don't stop there—follow up with what you *did* mean so the air is actually cleared.",
+    "linguisticNote": "Conversational repair formula; commonly paired with borrowed English 'sorry'.",
+    "comparisons": [
+      {
+        "register": "polite",
+        "hindi": "माफ़ कीजिए, मेरा मतलब वो नहीं था।",
+        "transliteration": "Māf kījiye, merā matlab vo nahīn thā.",
+        "english": "I'm sorry, that's not what I meant.",
+        "context": "Respectful repair with a colleague or elder."
+      },
+      {
+        "register": "casual",
+        "hindi": "अरे यार, मेरा वो मतलब नहीं था।",
+        "transliteration": "Are yār, merā vo matlab nahīn thā.",
+        "english": "Hey man, I didn't mean it like that.",
+        "context": "Quick repair between friends."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Sorry, merā matlab woh bilkul nahīn thā.",
+        "transliteration": "Sorry, merā matlab woh bilkul nahīn thā.",
+        "english": "Sorry, I really didn't mean it that way.",
+        "context": "Bilingual speakers very often use English 'Sorry' with Hindi clarification."
+      }
+    ],
+    "codeSwitchNote": "'Sorry' and 'Thank you' are widely used even by speakers who otherwise speak mostly Hindi.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Standard Hindi repair phrase; borrowing of English 'sorry' as a soft conversational apology is common in urban speech.",
+    "atlasTags": ["code-switching", "formal-vs-casual", "conversational-intent"]
+  },
+  {
+    "id": "kya-haal-hai",
+    "hindi": "क्या हाल है?",
+    "transliteration": "kyā hāl hai?",
+    "literalEnglish": "What is the condition?",
+    "idiomaticEnglish": "How's it going? / What's up?",
+    "intent": "Start a casual conversation warmly",
+    "category": "Greetings & Warmth",
+    "situations": ["greeting friends", "catching up", "casual opener"],
+    "register": "casual",
+    "tone": "Breezy and friendly",
+    "contextualMeaning": "The everyday casual way to say 'How are you?'. With elders or strangers, switch to 'kaise hain āp?'.",
+    "exampleConversation": "A: “Aur batāo, kyā hāl hai?” — B: “Sab baṛhiyā! How about you?”",
+    "whenToUse": "Use with friends, peers, and familiar neighbors or shopkeepers.",
+    "whenToAvoid": "In a job interview or with a senior official, use 'kaise hain āp?' or 'namaste'.",
+    "linguisticNote": "Colloquial greeting; often preceded by 'aur batāo' ('and tell me') as a conversational bridge.",
+    "comparisons": [
+      {
+        "register": "casual",
+        "hindi": "और बताओ, क्या हाल है?",
+        "transliteration": "Aur batāo, kyā hāl hai?",
+        "english": "So tell me, how's everything going?",
+        "context": "Warm, friendly opener."
+      },
+      {
+        "register": "polite",
+        "hindi": "नमस्ते, आप कैसे हैं?",
+        "transliteration": "Namaste, āp kaise hain?",
+        "english": "Hello, how are you?",
+        "context": "Polite greeting that works everywhere."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Hey, kyā hāl hain?",
+        "transliteration": "Hey, kyā hāl hain?",
+        "english": "Hey, how are things?",
+        "context": "Common bilingual text or voice greeting."
+      }
+    ],
+    "codeSwitchNote": "'Aur batāo' and 'kyā hāl hai' often follow an English 'Hey!' in chat messages.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Standard colloquial Hindi greeting with well-established formal counterpart.",
+    "atlasTags": ["formal-vs-casual", "code-switching"]
+  },
+  {
+    "id": "pareshan-mat-ho",
+    "hindi": "परेशान मत हो",
+    "transliteration": "pareśān mat ho",
+    "literalEnglish": "Do not become troubled",
+    "idiomaticEnglish": "Don't worry / Take it easy",
+    "intent": "Comfort someone who is anxious, stressed, or apologetic",
+    "category": "Greetings & Warmth",
+    "situations": ["comforting someone", "de-stressing", "support"],
+    "register": "casual",
+    "tone": "Gentle and supportive",
+    "contextualMeaning": "Shows emotional care when someone is stressed. For elders or formal situations, use 'pareśān mat hoiye' or 'cintā mat kījiye'.",
+    "exampleConversation": "A: “I'm nervous about tomorrow's exam.” — B: “Pareśān mat ho, you've prepared well.”",
+    "whenToUse": "Use when a friend or family member is overthinking or stressed.",
+    "whenToAvoid": "Don't just say 'don't worry' if someone needs practical help—offer support too.",
+    "linguisticNote": "Negative imperative with 'mat' + 'honā'; parallel to Hinglish 'tension/stress mat lo'.",
+    "comparisons": [
+      {
+        "register": "casual",
+        "hindi": "अरे, इतना परेशान मत हो।",
+        "transliteration": "Are, itnā pareśān mat ho.",
+        "english": "Hey, don't stress so much.",
+        "context": "Comforting a friend."
+      },
+      {
+        "register": "polite",
+        "hindi": "आप बिल्कुल चिंता मत कीजिए।",
+        "transliteration": "Āp bilkul cintā mat kījiye.",
+        "english": "Please don't worry at all.",
+        "context": "Respectful reassurance for an elder or client."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Stress mat lo, sab sort ho jāegā.",
+        "transliteration": "Stress mat lo, sab sort ho jāegā.",
+        "english": "Don't stress, everything will get sorted.",
+        "context": "Illustrative urban youth Hinglish."
+      }
+    ],
+    "codeSwitchNote": "'Tension mat lo' and 'stress mat lo' are everyday Hinglish equivalents.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Standard Hindi reassurance forms; Hinglish 'stress mat lo' example is illustrative.",
+    "atlasTags": ["formal-vs-casual", "code-switching", "conversational-intent"]
+  },
+  {
+    "id": "thoda-sa",
+    "hindi": "थोड़ा सा",
+    "transliteration": "thoṛā sā",
+    "literalEnglish": "A little bit",
+    "idiomaticEnglish": "Just a tiny bit / Slightly",
+    "intent": "Make a request, portion, or critique sound gentler",
+    "category": "Agreement & Softening",
+    "situations": ["giving feedback", "ordering food", "hedging"],
+    "register": "polite",
+    "tone": "Gentle and diplomatic",
+    "contextualMeaning": "Adding 'sā' (which changes to 'sī' or 'se' to match the noun) softens 'a little' so a request or piece of feedback doesn't sound blunt.",
+    "exampleConversation": "A: “How is the tea?” — B: “Very nice, just thoṛī sī less sugar next time.”",
+    "whenToUse": "Use when asking someone to scoot over, adjusting spice/sugar, or softening feedback.",
+    "whenToAvoid": "If exact measurements matter, give the actual number instead of saying 'a little bit'.",
+    "linguisticNote": "Attenuative particle sā/sī/se agrees in gender and number with the modified noun.",
+    "comparisons": [
+      {
+        "register": "polite",
+        "hindi": "थोड़ा सा और समय चाहिए।",
+        "transliteration": "Thoṛā sā aur samay cāhiye.",
+        "english": "I need just a little more time.",
+        "context": "Softens a request for extra time."
+      },
+      {
+        "register": "casual",
+        "hindi": "चाय में चीनी थोड़ी सी कम रखना।",
+        "transliteration": "Cāy men cīnī thoṛī sī kam rakhnā.",
+        "english": "Keep the sugar just a tiny bit lower in the tea.",
+        "context": "'Thoṛī sī' matches feminine 'cīnī' (sugar)."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Yeh design thoṛā sā cluttered lag rahā hai.",
+        "transliteration": "Yeh design thoṛā sā cluttered lag rahā hai.",
+        "english": "This design feels just a bit cluttered.",
+        "context": "Softening critique in a bilingual review."
+      }
+    ],
+    "codeSwitchNote": "Bilingual speakers often put 'thoṛā sā' right before English adjectives ('thoṛā sā expensive', 'thoṛā sā rushed').",
+    "evidenceStatus": "documented",
+    "evidenceNote": "The softening particle sā/sī/se is documented in standard Hindi reference grammars.",
+    "atlasTags": ["contextual-hindi", "code-switching", "conversational-intent"]
+  },
+  {
+    "id": "kaam-chal-jayega",
+    "hindi": "काम चल जाएगा",
+    "transliteration": "kām cal jāegā",
+    "literalEnglish": "The work will move",
+    "idiomaticEnglish": "This will do / That'll work for now",
+    "intent": "Confirm something is good enough for now without promising perfection",
+    "category": "Daily Friction & Boundaries",
+    "situations": ["practical compromise", "making do", "resourcefulness"],
+    "register": "polite",
+    "tone": "Practical and appreciative",
+    "contextualMeaning": "Politer and more constructive than 'caltā hai'—it means 'this is enough to get the job done right now'.",
+    "exampleConversation": "A: “I only have a small umbrella.” — B: “Itne se kām cal jāegā, thank you!”",
+    "whenToUse": "Use in work or daily problem-solving when a simple or temporary fix is genuinely enough.",
+    "whenToAvoid": "Don't say this about a thoughtful gift or someone's hard creative work—it can sound ungrateful!",
+    "linguisticNote": "Idiomatic compound verb 'kām cal jānā' ('for work/needs to be met').",
+    "comparisons": [
+      {
+        "register": "polite",
+        "hindi": "इतने से काम चल जाएगा, धन्यवाद।",
+        "transliteration": "Itne se kām cal jāegā, dhanyavād.",
+        "english": "This will be enough, thank you.",
+        "context": "Polite practical sufficiency."
+      },
+      {
+        "register": "casual",
+        "hindi": "हाँ, इससे काम चल जाएगा।",
+        "transliteration": "Hān, isse kām cal jāegā.",
+        "english": "Yeah, this'll do the job.",
+        "context": "Everyday peer confirmation."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Temporary fix se kām cal jāegā abhī.",
+        "transliteration": "Temporary fix se kām cal jāegā abhī.",
+        "english": "A temporary fix will do for now.",
+        "context": "Illustrative workplace Hinglish."
+      }
+    ],
+    "codeSwitchNote": "Pairs easily with English nouns ('backup', 'draft', 'adapter').",
+    "evidenceStatus": "illustrative",
+    "evidenceNote": "The idiom 'kām cal jānā' is standard Hindi; the workplace code-switched example is illustrative.",
+    "atlasTags": ["contextual-hindi", "code-switching"]
+  },
+  {
+    "id": "shukriya-dhanyavaad",
+    "hindi": "धन्यवाद / शुक्रिया",
+    "transliteration": "dhanyavād / śukriyā",
+    "literalEnglish": "Thank you",
+    "idiomaticEnglish": "Thank you (often used for formal or bigger favors)",
+    "intent": "Express formal thanks, or understand why close friends rarely say it",
+    "category": "Gratitude & Hospitality",
+    "situations": ["expressing thanks", "cultural expectations", "register choice"],
+    "register": "formal",
+    "tone": "Formal in Hindi; 'thank you' in English feels much more casual",
+    "contextualMeaning": "Among close Hindi-speaking friends or family, saying 'dhanyavād' for small favors (like passing water) can actually feel stiff or distant. For casual thanks, urban speakers usually say English 'thank you' or show warmth instead.",
+    "exampleConversation": "Friend: “Why are you saying dhanyavād to me? We're friends!”",
+    "whenToUse": "Use 'dhanyavād' in formal speeches, emails, or with strangers; 'śukriyā' has a warm, courteous feel.",
+    "whenToAvoid": "Among close friends or family, formal 'dhanyavād' for a tiny favor can sound teasingly distant.",
+    "linguisticNote": "Contrast between Sanskritic 'dhanyavād', Perso-Arabic 'śukriyā', and borrowed English 'thank you' across social distance.",
+    "comparisons": [
+      {
+        "register": "formal",
+        "hindi": "आपकी सहायता के लिए बहुत-बहुत धन्यवाद।",
+        "transliteration": "Āpkī sahāyatā ke liye bahut-bahut dhanyavād.",
+        "english": "Thank you very much for your assistance.",
+        "context": "Formal appreciation."
+      },
+      {
+        "register": "polite",
+        "hindi": "बहुत शुक्रिया, आपने बड़ी मदद की।",
+        "transliteration": "Bahut śukriyā, āpne baṛī madad kī.",
+        "english": "Thank you so much, you've been a huge help.",
+        "context": "Warm, courteous appreciation."
+      },
+      {
+        "register": "casual",
+        "hindi": "अरे थैंक यू यार, सच में!",
+        "transliteration": "Are thaink yū yār, sac men!",
+        "english": "Hey thank you man, seriously!",
+        "context": "Urban speakers commonly use English 'thank you' for casual peer thanks."
+      }
+    ],
+    "codeSwitchNote": "English 'Thank you' has become the default casual thanks in urban Hindi–English speech.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "The formality of 'dhanyavād' in intimate Hindi contexts and widespread use of English 'thank you' are well documented in Hindi pragmatics.",
+    "atlasTags": ["formal-vs-casual", "code-switching", "variation", "conversational-intent"]
+  },
+  {
+    "id": "ho-sakta-hai",
+    "hindi": "हो सकता है",
+    "transliteration": "ho saktā hai",
+    "literalEnglish": "It can happen",
+    "idiomaticEnglish": "Maybe / It's possible / Could be",
+    "intent": "Express uncertainty or disagree gently without sounding stubborn",
+    "category": "Agreement & Softening",
+    "situations": ["hedging", "polite disagreement", "speculation"],
+    "register": "polite",
+    "tone": "Open-minded and calm",
+    "contextualMeaning": "Means 'maybe' or 'that's possible'. People also use it to gently concede a point ('maybe you're right, let me check').",
+    "exampleConversation": "A: “Maybe the shop is closed for lunch.” — B: “Ho saktā hai, let's call first.”",
+    "whenToUse": "Use when you aren't 100% sure or want to stay open to someone else's view.",
+    "whenToAvoid": "Avoid when someone needs a clear yes or no answer.",
+    "linguisticNote": "Modal construction combining 'honā' (to be/happen) + 'saknā' (can).",
+    "comparisons": [
+      {
+        "register": "polite",
+        "hindi": "हो सकता है, मैं एक बार देख लेता हूँ।",
+        "transliteration": "Ho saktā hai, main ek bār dekh letā hūn.",
+        "english": "Could be, let me check once.",
+        "context": "Open, non-defensive reply."
+      },
+      {
+        "register": "casual",
+        "hindi": "हाँ, हो भी सकता है।",
+        "transliteration": "Hān, ho bhī saktā hai.",
+        "english": "Yeah, that's actually possible.",
+        "context": "'Bhī' adds a 'you know what, maybe' feel."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Ho saktā hai the link expired.",
+        "transliteration": "Ho saktā hai the link expired.",
+        "english": "Maybe the link expired.",
+        "context": "Natural bilingual troubleshooting."
+      }
+    ],
+    "codeSwitchNote": "Works like 'Maybe...' or 'Could be...' at the start of an English explanation.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Standard Hindi modal construction documented in introductory grammars.",
+    "atlasTags": ["contextual-hindi", "code-switching"]
+  },
+  {
+    "id": "abhi-aaya",
+    "hindi": "अभी आया / अभी आई",
+    "transliteration": "abhī āyā / abhī āī",
+    "literalEnglish": "Came just now",
+    "idiomaticEnglish": "Be right there! / Coming in a second",
+    "intent": "Say you are coming right away (even though it uses past tense!)",
+    "category": "Time & Commitments",
+    "situations": ["responding to a call", "joining someone", "grammar nuance"],
+    "register": "casual",
+    "tone": "Quick and responsive",
+    "contextualMeaning": "Even though it literally translates to 'came just now', people say it to mean 'I'm coming right now!'. Men say 'āyā'; women say 'āī'.",
+    "exampleConversation": "Friend at door: “Are you ready?” — You: “Hān, bas abhī āyā!”",
+    "whenToUse": "Call out when someone knocks on the door or calls you from another room.",
+    "whenToAvoid": "In polite or formal settings, add 'jī' or say 'bas ek minaṭ men ā rahā/rahī hūn' ('coming in a minute').",
+    "linguisticNote": "Classic use of the past participle (āyā/āī) for imminent future arrival, with speaker gender agreement.",
+    "comparisons": [
+      {
+        "register": "casual",
+        "hindi": "हाँ, बस अभी आया!",
+        "transliteration": "Hān, bas abhī āyā!",
+        "english": "Yeah, be right there!",
+        "context": "Masculine speaker; feminine speaker says 'āī'."
+      },
+      {
+        "register": "polite",
+        "hindi": "जी, बस एक मिनट में आ रही हूँ।",
+        "transliteration": "Jī, bas ek minaṭ men ā rahī hūn.",
+        "english": "Yes, I'll be there in just a minute.",
+        "context": "Polite phrasing (feminine speaker)."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Abhī āyā, just wrapping this up.",
+        "transliteration": "Abhī āyā, just wrapping this up.",
+        "english": "Be right there, just wrapping this up.",
+        "context": "Bilingual household or office call-out."
+      }
+    ],
+    "codeSwitchNote": "Shows how Hindi gender agreement (āyā vs āī) stays intact even in quick Hinglish replies.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Use of past-tense 'āyā/āī' for immediate arrival is documented in Hindi reference grammars.",
+    "atlasTags": ["contextual-hindi", "variation", "formal-vs-casual"]
+  },
+  {
+    "id": "suniyega",
+    "hindi": "सुनिए / सुनिएगा",
+    "transliteration": "suniye / suniyegā",
+    "literalEnglish": "Please listen",
+    "idiomaticEnglish": "Excuse me / Quick question / Could I get your attention?",
+    "intent": "Get someone's attention politely",
+    "category": "Requests & Politeness",
+    "situations": ["getting attention", "in a shop or cafe", "addressing strangers"],
+    "register": "polite",
+    "tone": "Courteous and respectful",
+    "contextualMeaning": "Works just like 'Excuse me!' when calling a waiter, shopkeeper, or stranger. Adding '-gā' ('suniyegā') makes it sound even softer.",
+    "exampleConversation": "You: “Suniye, does this bus go to Connaught Place?” — Passenger: “Yes, hop on.”",
+    "whenToUse": "Use to politely catch someone's attention in public or before asking a question.",
+    "whenToAvoid": "Avoid 'sun!' or 'suno!' with strangers or elders; 'suno' is only for friends and younger people.",
+    "linguisticNote": "Demonstrates the four-step Hindi imperative politeness ladder: sun < suno < suniye < suniyegā.",
+    "comparisons": [
+      {
+        "register": "polite",
+        "hindi": "सुनिए, क्या यह बस स्टेशन जाती है?",
+        "transliteration": "Suniye, kyā yah bas sṭeśan jātī hai?",
+        "english": "Excuse me, does this bus go to the station?",
+        "context": "Standard polite attention-getter with strangers."
+      },
+      {
+        "register": "casual",
+        "hindi": "सुनो, एक बात बतानी थी।",
+        "transliteration": "Suno, ek bāt batānī thī.",
+        "english": "Hey listen, I wanted to tell you something.",
+        "context": "Friendly opener with a peer."
+      },
+      {
+        "register": "code-switched",
+        "hindi": "Excuse me, suniyegā—bill de dījiye.",
+        "transliteration": "Excuse me, suniyegā—bill de dījiye.",
+        "english": "Excuse me, could we get the bill please?",
+        "context": "Polite restaurant phrasing."
+      }
+    ],
+    "codeSwitchNote": "Urban speakers often pair 'Excuse me' with 'suniye' or 'bhaiya/dīdī' depending on the setting.",
+    "evidenceStatus": "documented",
+    "evidenceNote": "Standard Hindi imperative politeness paradigm (sun / suno / suniye / suniyegā).",
+    "atlasTags": ["formal-vs-casual", "conversational-intent"]
+  }
+]

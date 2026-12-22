@@ -1,0 +1,35 @@
+# Architecture Decisions
+
+## 2026-12-22 — Consolidate primary navigation
+
+**Decision:** Replace six top-level destinations with Explore, My Collection, Practice, and About & Sources.
+
+**Reason:** Slang/Hinglish is a content type within expression discovery, not a separate primary task. Atlas themes are explanatory lenses that support Explore rather than a separate destination. Saved material remains a distinct personal workflow.
+
+**Compatibility:** Existing `#slang` and `#atlas` links resolve to Explore; `#phrasebook` resolves to Collection.
+
+## 2026-12-22 — Keep the current stack and local-first model
+
+**Decision:** Retain Vite, vanilla JavaScript modules, CSS, local JSON, GSAP, and browser local storage.
+
+**Reason:** The current product does not require a framework migration, backend, account system, or paid AI API. A migration would add operational complexity without addressing a demonstrated need.
+
+## 2026-12-22 — Queue missed practice items for retry
+
+**Decision:** A missed or “Again” item is appended to the current practice session queue rather than immediately changing the next deck index.
+
+**Reason:** The previous index-based flow could recompute the due deck after recording an immediate review and skip or repeat items unpredictably. A session queue keeps remaining items ahead of retries.
+
+## 2026-12-22 — Validate local content and storage behaviour
+
+**Decision:** Add a lightweight dataset validator and Node built-in tests for review scheduling/reset behaviour.
+
+**Reason:** The project has structured JSON and important local learning state but previously had no automated test or content-validation command.
+
+## 2026-12-22 — Situation Practice uses curated, illustrative scenarios over the existing entries
+
+**Decision:** Replace the random-distractor "Match to Situation" mode with Situation Practice: 17 hand-written scenarios in `src/data/scenarios.json` covering friends & casual, family, classroom & college, workplace, and respectful conversations. Each scenario names one correct expression and three curated distractors, with a per-distractor explanation of why it does not fit. Feedback combines that explanation with the correct entry's own `whenToUse`/`whenToAvoid` and a register/intent contrast, instead of a bare Correct/Incorrect.
+
+**Reason:** Random distractors cannot teach register choice, and the dataset's register guidance already lives on the entries. Scenarios therefore reuse only that guidance, are labelled `illustrative`, and are validated to link to real entries — no new regional or research claims are invented. Where no scenario exists for an expression, the mode says so explicitly rather than fabricating one.
+
+**Compatibility:** Missed situation answers are recorded through the existing `recordPracticeResult` (with a `contextual` flag for counters) and re-queued in-session, exactly like other modes; no second scheduling system was introduced. The `lokvani_state_v1` key is unchanged; new practice fields default to zero on read.

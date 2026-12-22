@@ -65,3 +65,11 @@
 **Reason:** The review showed the previous guards were pattern-narrow (exact geography phrases only), optional (`reviewStatus` could be absent), and racy (stale speech callbacks, audio outliving its Stop control after re-render/navigation). Acknowledgement-by-field keeps validation green without fabricating linguistic adjudication.
 
 **Compatibility:** No storage, route, dependency or feature changes; `lokvani_state_v1` untouched.
+
+## 2026-12-22 — Milestone 5: human-validation framework in research/; review-status extension proposed, not implemented
+
+**Decision:** Create `research/` (protocol, consent, speaker-review template, learner-test protocol, evidence register) as the only route by which entries may eventually leave `pending-human-review`. Reviews are recorded in the register first; the dataset schema stays binary (`pending-human-review` | `human-reviewed`) until real reviews exist and an extension (`reviewed-with-qualifications` / `needs-correction` / `insufficient-evidence`, plus register-held provenance) is explicitly approved with its migration checklist (validator enum, UI pending-note condition, tests, About wording). Teacher approval is a hard gate before recruitment; no institutional ethics approval exists or may be claimed.
+
+**Reason:** The binary status cannot honestly express qualified/incorrect/insufficient-evidence outcomes, but extending it before any review exists would invite status inflation without evidence. Keeping provenance in the register and the dataset unchanged until Stage 2 prevents any entry from appearing validated on the strength of paperwork alone.
+
+**Compatibility:** Documentation only — no code, data, storage or dependency changes; all 38 entries remain `pending-human-review`.

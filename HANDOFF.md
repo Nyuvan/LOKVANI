@@ -1,3 +1,11 @@
+# Handoff — 2026-12-22 (Milestone 5: validation framework, docs only)
+
+## Milestone 5 (latest) — real-world validation framework, nothing validated yet
+
+Documentation-only pass (`research/`): `VALIDATION_PROTOCOL.md` (fluent-speaker review design, convenience-sample guidance with explicit non-representativeness, neutral unprimed-then-review session flow, disagreement handling, teacher-approval gate before recruitment), `PARTICIPANT_CONSENT.md` (plain-language, no institutional-approval claim, optional audio/quotes, withdrawal), `SPEAKER_REVIEW_TEMPLATE.md` (per-expression form covering script→unsupported explanations, four-way verdict incl. "Cannot assess"), `LEARNER_TEST_PROTOCOL.md` (5–8 learners, six tasks; usability findings kept separate from linguistic validation), `EVIDENCE_REGISTER.md` (pre-filled from actual data: 38/38 `pending-human-review`, 4 named sources, 7 generic notes, zero reviews/learner tests recorded). **No code or data changed, no entry marked human-reviewed, no participants contacted.** Review-status schema extension (`reviewed-with-qualifications` / `needs-correction` / `insufficient-evidence`) is *proposed only* in VALIDATION_PROTOCOL §9 (two-stage, approval-gated) — not implemented. Next human steps are tracked as unchecked items in TASKS.md, starting with teacher approval.
+
+---
+
 # Handoff — 2026-12-22 (Linguistic Credibility milestone — independent-review corrections)
 
 ## Correction pass (latest, 2026-12-22)

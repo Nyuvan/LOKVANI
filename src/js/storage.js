@@ -2,29 +2,47 @@ const STORAGE_KEY = "lokvani_state_v1";
 
 const DEFAULT_STATE = {
   saved: {}, // { [expressionId]: { savedAt: number, note: string } }
-  history: [], // string[] of recently explored expression IDs (most recent first)
+  history: [], // string[] of recently explored expression IDs (most recent first, capped)
+  exploredIds: [], // string[] every expression ever explored (uncapped set, for learning stats)
   practice: {
     reviews: {}, // { [expressionId]: { intervalDays, ease, nextDueAt, lastReviewedAt, attempts, correctCount, lastWasCorrect } }
     totalAttempts: 0,
     totalCorrect: 0,
     contextualAttempts: 0,
     contextualCorrect: 0,
+    activity: [], // { at, expressionId, correct } — recent practice outcomes, capped; absent on legacy state
   },
   preferences: {
     lastView: "explore",
     practiceFocusExpressionId: null,
     practiceFocusScenarioId: null,
+    exploreFocusId: null,
   },
 };
+
+const ACTIVITY_LIMIT = 365;
+
+function normalizeActivity(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((e) => e && typeof e.at === "number" && typeof e.expressionId === "string")
+    .map((e) => ({ at: e.at, expressionId: e.expressionId, correct: Boolean(e.correct) }))
+    .slice(-ACTIVITY_LIMIT);
+}
 
 function readState() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return structuredClone(DEFAULT_STATE);
     const parsed = JSON.parse(raw);
+    const history = Array.isArray(parsed.history) ? parsed.history.filter((id) => typeof id === "string") : [];
     return {
       saved: parsed.saved && typeof parsed.saved === "object" ? parsed.saved : {},
-      history: Array.isArray(parsed.history) ? parsed.history : [],
+      history,
+      // Legacy state has no exploredIds; seed it from the capped history rather than claiming zero.
+      exploredIds: Array.isArray(parsed.exploredIds)
+        ? [...new Set(parsed.exploredIds.filter((id) => typeof id === "string"))]
+        : [...history],
       practice: {
         reviews:
           parsed.practice?.reviews && typeof parsed.practice.reviews === "object"
@@ -34,11 +52,13 @@ function readState() {
         totalCorrect: Number(parsed.practice?.totalCorrect) || 0,
         contextualAttempts: Number(parsed.practice?.contextualAttempts) || 0,
         contextualCorrect: Number(parsed.practice?.contextualCorrect) || 0,
+        activity: normalizeActivity(parsed.practice?.activity),
       },
       preferences: {
         lastView: parsed.preferences?.lastView || "explore",
         practiceFocusExpressionId: typeof parsed.preferences?.practiceFocusExpressionId === "string" ? parsed.preferences.practiceFocusExpressionId : null,
         practiceFocusScenarioId: typeof parsed.preferences?.practiceFocusScenarioId === "string" ? parsed.preferences.practiceFocusScenarioId : null,
+        exploreFocusId: typeof parsed.preferences?.exploreFocusId === "string" ? parsed.preferences.exploreFocusId : null,
       },
     };
   } catch {
@@ -107,6 +127,7 @@ export function recordExplored(id) {
   if (!id) return;
   const state = readState();
   state.history = [id, ...state.history.filter((item) => item !== id)].slice(0, 12);
+  if (!state.exploredIds.includes(id)) state.exploredIds = [...state.exploredIds, id];
   writeState(state);
 }
 
@@ -117,6 +138,7 @@ export function getExploredHistory() {
 export function clearExploredHistory() {
   const state = readState();
   state.history = [];
+  state.exploredIds = [];
   writeState(state);
 }
 
@@ -170,6 +192,10 @@ export function recordPracticeResult(id, isCorrect, quality = null, { contextual
     state.practice.contextualAttempts += 1;
     if (isCorrect) state.practice.contextualCorrect += 1;
   }
+  state.practice.activity = [
+    ...normalizeActivity(state.practice.activity),
+    { at: now, expressionId: id, correct: Boolean(isCorrect) },
+  ].slice(-ACTIVITY_LIMIT);
 
   writeState(state);
   return state.practice.reviews[id];
@@ -217,8 +243,21 @@ export function resetPracticeProgress() {
     totalCorrect: 0,
     contextualAttempts: 0,
     contextualCorrect: 0,
+    activity: [],
   };
   writeState(state);
+}
+
+// Snapshot for the Learning Hub: existing practice stats plus explored/saved/activity.
+// Derived groupings (remembered, mastered, due priority, …) live in the learn feature.
+export function getLearningData(allIds = []) {
+  const state = readState();
+  return {
+    ...getPracticeStats(allIds),
+    exploredIds: [...state.exploredIds],
+    savedCount: Object.keys(state.saved).length,
+    activity: normalizeActivity(state.practice.activity),
+  };
 }
 
 export function setLastView(view) {
@@ -252,4 +291,21 @@ export function consumePracticeFocus() {
     writeState(state);
   }
   return focus;
+}
+
+// One-shot launch target into Explore's inspector (e.g. from a Learning Hub pathway).
+export function setExploreFocus(id) {
+  const state = readState();
+  state.preferences.exploreFocusId = id || null;
+  writeState(state);
+}
+
+export function consumeExploreFocus() {
+  const state = readState();
+  const id = state.preferences.exploreFocusId || null;
+  if (id) {
+    state.preferences.exploreFocusId = null;
+    writeState(state);
+  }
+  return id;
 }

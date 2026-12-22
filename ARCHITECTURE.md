@@ -14,6 +14,7 @@ src/
 │   ├── about/           # Methodology and evidence transparency
 │   ├── collection/      # Saved expressions, notes, recent history
 │   ├── explore/         # Unified expression discovery and atlas lenses
+│   ├── learn/           # Learning Hub: overview, adaptive review, daily session, pathways
 │   └── practice/        # Recall, situation practice, MCQ, and review
 ├── js/                  # App entry, local storage, speech, animation services
 └── styles/              # Global design system and responsive styles
@@ -23,7 +24,7 @@ scripts/                 # Data validation
 
 ## Navigation
 
-Four routes are supported: `#explore`, `#collection`, `#practice`, and `#about`. Legacy `#slang` and `#atlas` hashes redirect to Explore; legacy `#phrasebook` redirects to Collection. Slang/Hinglish entries are part of the same Explore dataset as other expressions. Atlas themes are rendered as a supporting section within Explore.
+Five routes are supported: `#explore`, `#collection`, `#practice`, `#learn`, and `#about`. Legacy `#slang` and `#atlas` hashes redirect to Explore; legacy `#phrasebook` redirects to Collection. Slang/Hinglish entries are part of the same Explore dataset as other expressions. Atlas themes are rendered as a supporting section within Explore. The Learning Hub (`#learn`) reads the same practice/explored/saved state as the other features and launches into them via the existing one-shot focus preferences (Practice focus, and an analogous Explore focus consumed on Explore's first render), rather than duplicating their exercises as separate systems — its daily session is the one exception: a short in-page runner over the existing recall/scenario engines that records every answer through `recordPracticeResult`.
 
 ## Data flow
 
@@ -31,7 +32,7 @@ Four routes are supported: `#explore`, `#collection`, `#practice`, and `#about`.
 
 ## Persistence
 
-`src/js/storage.js` stores saved expressions, notes, recently explored IDs, practice scheduling, and last-view preference in `window.localStorage` under `lokvani_state_v1`. There is no server sync or user identity. Practice review records also carry `lastWasCorrect` (absent on pre-existing records, which are therefore not flagged until their next attempt); `getPracticeStats` derives contextual attempts/correct/accuracy, ever-missed IDs, and currently-needing-revision IDs from the same records, so Situation Practice reuses the existing spaced-repetition scheduling rather than a second system. Preferences also carry a one-shot practice launch target (`practiceFocusExpressionId` / `practiceFocusScenarioId`, defaulting to null on older state): Explore's detail panel sets it, the practice view consumes and clears it on first render so "Practice this expression" opens on that expression (or its scenario in Situation Practice) without a new route or navigation destination.
+`src/js/storage.js` stores saved expressions, notes, recently explored IDs, practice scheduling, and last-view preference in `window.localStorage` under `lokvani_state_v1`. There is no server sync or user identity. Practice review records also carry `lastWasCorrect` (absent on pre-existing records, which are therefore not flagged until their next attempt); `getPracticeStats` derives contextual attempts/correct/accuracy, ever-missed IDs, and currently-needing-revision IDs from the same records, so Situation Practice reuses the existing spaced-repetition scheduling rather than a second system. Preferences also carry one-shot launch targets (`practiceFocusExpressionId` / `practiceFocusScenarioId` / `exploreFocusId`, defaulting to null on older state): Explore's detail panel and the Learning Hub set them, the target view consumes and clears them on first render so "Practice this expression", pathway chips and due-list rows open on the exact expression or scenario without extra routes. Practice records additionally append to a capped practice `activity` log (timestamp, expression id, correct) inside `recordPracticeResult` — the single recording path — and an uncapped `exploredIds` set complements the capped recent-history list; both default safely on legacy state (activity starts empty, explored seeds from history), so trends and consistency are only ever computed from recorded activity, never back-filled.
 
 ## Speech and motion
 

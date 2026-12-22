@@ -41,3 +41,11 @@
 **Reason:** The dataset already carries the teaching content (meaning, tone, register, use/avoid guidance, comparisons, limitations), so the honest way to deepen the detail view is to surface and connect it rather than author new linguistic claims. A one-shot, self-clearing preference carries the practice launch target, keeping the four-route navigation and storage key unchanged.
 
 **Compatibility:** Older saved state without the new preference fields reads as null; the launch target is cleared on first practice render so revisiting Practice behaves normally.
+
+## 2026-12-22 — Add a Learning Hub as a fifth destination, reusing the existing scheduler and recorders
+
+**Decision:** Add `#learn` (Learning Hub) alongside Explore, My Collection, Practice, and About & Sources. It derives overview stats, due prioritisation, progress-over-time, hardest/easiest lists and pathways purely from existing review records, counters, history/saved state and a new capped `activity` log appended inside `recordPracticeResult`. The daily session is a short in-page runner over the existing recall-challenge and scenario engines (max 3 recall + 2 situation questions, due-first, falling back to new expressions), recording every answer through the same `recordPracticeResult` — no second scheduler, counters, or progress store. Pathways are computed from data already present (scenario categories, recorded register), not authored course content.
+
+**Reason:** Learners needed one place to see what is due, what is hard, and what to do next, without forking the learning system. Mastery is deliberately conservative (3+ attempts, most recent correct, 7+ day interval) and trends require activity in both compared weeks, so the Hub never fabricates history for new or legacy learners.
+
+**Compatibility:** `lokvani_state_v1` unchanged as the storage key; `activity` defaults to empty and `exploredIds` seeds from the capped history on legacy state; resetting practice history also clears the activity log. AGENTS.md's destination list was updated from four to five to match this approved milestone.

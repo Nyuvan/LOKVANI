@@ -18,6 +18,11 @@
 - [x] Contextual Expression Explorer in the existing Explore detail panel: actual meaning, tone & register, when/when-not-to-use, field-derived common misunderstandings, same-job alternatives (curated groups in `src/data/alternatives.json`, validated for full coverage), same-form register comparisons, and one recall challenge per expression.
 - [x] Recall challenges reuse the expression's Situation Practice scenario where one exists, else match against verbatim dataset descriptions; answers feed the existing spaced review (contextual counters only for scenario-kind answers).
 - [x] Detail-panel practice launching: “Practice this expression” / “Try its situation” via a one-shot, self-clearing storage preference consumed by Practice on first render; no new route added.
+- [x] Learning Hub (`#learn`) as a fifth destination: honest overview stats (explored/saved/attempts/accuracy/due/remembered/mastered with stated definitions), empty state for new learners, and no fabricated trends for legacy state without an activity log.
+- [x] Adaptive review prioritisation over the existing scheduler (overdue → repeatedly missed → last-answer-wrong → stale), with one-click Review (Practice) and Inspect (Explore) launches.
+- [x] Daily session: ≤3 contextual-recall + ≤2 Situation Practice questions drawn due-first (new expressions when nothing is due), answered in-page through the existing engines and recorded via `recordPracticeResult`, ending in a completion summary with missed-expression follow-ups.
+- [x] Progress insights from the capped activity log appended by the single recording path: last-7-days vs prior-week accuracy (both windows required), active days, hardest expressions, expressions becoming easier, recent activity.
+- [x] Data-derived pathways (everyday, academic, workplace, respectful, code-switching) computed from scenario categories and recorded register, with per-pathway attempted/mastered counts and Explore launches.
 
 ## Remaining verification / product work
 - [ ] Install locked dependencies and run a production Vite build. _(Ran successfully in the Situation Practice and review passes on this machine; keep verifying on other machines.)_

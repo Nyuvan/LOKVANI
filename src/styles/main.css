@@ -1320,6 +1320,83 @@ body {
   margin-top: 0.75rem;
 }
 
+/* Learning Hub */
+.stat-sub {
+  font-size: 0.9rem;
+  color: var(--ink-subtle);
+}
+
+.learn-section {
+  margin-top: 2rem;
+  max-width: 760px;
+}
+
+.learn-section-title {
+  font-size: 1.35rem;
+  margin-bottom: 0.7rem;
+}
+
+.learn-empty {
+  max-width: 620px;
+}
+
+.learn-stage {
+  max-width: 760px;
+}
+
+.learn-row-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.learn-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.8rem 0.2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.learn-row-actions {
+  display: inline-flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.learn-pathway {
+  border-top: 1px solid var(--border);
+  padding: 1rem 0.2rem;
+}
+
+.learn-pathway:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.learn-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.learn-row-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.learn-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

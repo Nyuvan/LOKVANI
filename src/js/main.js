@@ -7,11 +7,12 @@ import { initNavigation, setActiveNav, updateSavedBadges } from "../components/n
 import { renderExploreView } from "../features/explore/view.js";
 import { renderCollectionView } from "../features/collection/view.js";
 import { renderPracticeView } from "../features/practice/view.js";
+import { renderLearnView } from "../features/learn/view.js";
 import { renderAboutView } from "../features/about/view.js";
 import { getLastView, setLastView } from "./storage.js";
 import { initViewAnimations } from "./animations.js";
 
-const VALID_VIEWS = new Set(["explore", "collection", "practice", "about"]);
+const VALID_VIEWS = new Set(["explore", "collection", "practice", "learn", "about"]);
 const ALL_EXPRESSIONS = [...expressions, ...slangItems];
 
 function getInitialView() {
@@ -45,6 +46,8 @@ document.addEventListener("DOMContentLoaded", () => {
       renderCollectionView(appRoot, ALL_EXPRESSIONS, openExpressionById);
     } else if (view === "practice") {
       renderPracticeView(appRoot, ALL_EXPRESSIONS, scenarios);
+    } else if (view === "learn") {
+      renderLearnView(appRoot, ALL_EXPRESSIONS, scenarios);
     } else if (view === "about") {
       renderAboutView(appRoot, ALL_EXPRESSIONS);
     }

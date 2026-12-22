@@ -2,7 +2,7 @@
 
 ## Product constraints
 - Preserve LOKVANI as a Hindi–English contextual learning resource, not a generic translation app or chatbot.
-- Keep the four primary destinations: Explore, My Collection, Practice, and About & Sources.
+- Keep the five primary destinations: Explore, My Collection, Practice, Learning Hub, and About & Sources.
 - Keep the application client-side and local-first. Do not add a backend, account system, paid API, or major framework without explicit approval.
 - Treat dataset evidence labels and limitations as product-critical. Do not upgrade an entry's evidence status or invent citations.
 

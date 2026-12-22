@@ -1,4 +1,4 @@
-import { toggleSave, recordExplored, recordPracticeResult, setPracticeFocus } from "../../js/storage.js";
+import { toggleSave, recordExplored, recordPracticeResult, setPracticeFocus, consumeExploreFocus } from "../../js/storage.js";
 import { escapeHtml, updateSavedBadges } from "../../components/nav.js";
 import { renderExpressionCard, renderDetailPanel, bindSpeechButton } from "../../components/expressionCard.js";
 import { animateDetailReveal } from "../../js/animations.js";
@@ -7,6 +7,9 @@ import { buildMisunderstandings, buildRecallChallenge, evaluateRecall, findScena
 
 export function renderExploreView(root, expressions, initialFocusId = null, atlasThemes = [], scenarios = [], alternativeGroups = []) {
   const byId = new Map(expressions.map((e) => [e.id, e]));
+  // One-shot focus from the Learning Hub; an explicit caller-supplied id wins.
+  const pendingExploreFocus = initialFocusId || consumeExploreFocus();
+  if (pendingExploreFocus && byId.has(pendingExploreFocus)) initialFocusId = pendingExploreFocus;
   const categories = ["All", ...new Set(expressions.map((e) => e.category))];
   const registers = ["All", "casual", "polite", "formal", "code-switched"];
 

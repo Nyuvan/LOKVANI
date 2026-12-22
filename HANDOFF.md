@@ -1,6 +1,36 @@
-# Handoff — 2026-12-22 (Contextual Expression Explorer milestone)
+# Handoff — 2026-12-22 (Learning Hub milestone)
 
 ## Current state (latest pass)
+
+LOKVANI now has a fifth destination, **Learning Hub** (`#learn`, linked in desktop/mobile nav and footer), built entirely on the existing state — no new scheduler, counters, or progress store:
+
+- `src/js/storage.js`: practice records now append `{at, expressionId, correct}` to a capped (365) `practice.activity` log inside the single `recordPracticeResult` path (reset clears it); a new uncapped `exploredIds` set complements the capped recent-history list (legacy state seeds it from history); a one-shot `exploreFocusId` preference mirrors the existing practice-focus launch pattern. `getLearningData()` snapshots stats + explored/saved/activity for the Hub. Same `lokvani_state_v1` key, legacy-safe defaults everywhere.
+- `src/features/learn/learningEngine.js` (pure): honest classifications (attempted / remembered = 2+ attempts & last correct / mastered = 3+ attempts, last correct, interval ≥7d / struggling), transparent due-priority scoring (overdue days, misses, last-wrong, staleness) over the existing review records, stats derivation (explored/saved/attempts/accuracy/due, last-7 vs prior-7 activity trend — "insufficient history" unless both windows have attempts — hardest, becoming-easier, recent activity), daily-session construction (due-first; ≤3 recall + ≤2 situation questions; new expressions when nothing due) and evaluation delegating to the existing scenario/recall engines, and pathways computed from scenario categories + recorded register (everyday, academic, workplace, respectful, code-switching).
+- `src/features/learn/view.js`: overview stat boxes with definitions footnote, "Start today's session" in-page runner (progress label, focus to question on advance and to feedback on answer, completion summary with missed-expression Review/Inspect actions), prioritised due list with Review (→ Practice reveal on that expression) and Inspect (→ Explore on that expression) launches, progress section, and pathway chips that open expressions in Explore.
+- `index.html` nav/footer, `src/js/main.js` route, Explore's one-shot focus consumption, `AGENTS.md` destination list (four → five).
+
+## Verified (Learning Hub pass, actually executed)
+- `npm run validate:data` passed (25 expressions, 13 slang, 5 atlas themes, 17 scenarios, 11 alternative groups).
+- `npm test` passed: 24 tests (9 new in `tests/learn.test.js`: classification thresholds incl. legacy records, queue prioritisation, empty/legacy stats without fabricated trends, two-window trend, single-recording-path activity/counters, explored-set accumulation beyond capped history, session construction quotas + new-expression fallback, session completion without duplicates, pathway membership).
+- `npm run build` passed (Vite 8.4.2, 29 modules).
+- Headless Chrome via DevTools Protocol at 390×844 and 1280×900, zero console errors/exceptions:
+  - Fresh profile: Hub shows "Nothing recorded yet" empty state with Explore/Practice actions, no session button, all five pathways listed, Learning Hub marked current in nav, no overflow.
+  - Seeded existing state (due suniyega/अच्छा, mastered बिल्कुल, activity across two weeks): boxes read Explored 4/38, Saved 1, Attempts 11, Accuracy 64%, Due 2, Remembered·Mastered 1·1; due list leads with the overdue repeatedly-missed expression with its reason; trend line computed "33% → 100%".
+  - Session: started from due queue (1 recall + 1 situation), answered both, focus moved question→feedback→question, summary "1 of 2" with the missed expression's Review/Inspect actions.
+  - Persistence: after completing the session and reloading, attempts 11→13, activity log 5→7, due count dropped as expected, stats restored.
+  - Pathway chip (बिल्कुल) opened Explore focused on बिल्कुल; Practice modes and Situation Practice intact (4 options); desktop nav shows all five destinations; no horizontal overflow at either width.
+
+## Not verified (Learning Hub pass)
+- Real touch devices, Safari/Firefox, screen-reader spoken output (focus movement observed programmatically only).
+- Session with the full 5-question mix (seeded due queue produced 2 questions; quota/delegation paths are unit-tested).
+- Long histories (activity cap trimming, many-week trends, >365 entries) — logic unit-tested at small scale only.
+- Linguistic/course-design review of pathway groupings beyond their mechanical derivation from scenario categories and recorded register.
+
+---
+
+# Handoff — 2026-12-22 (Contextual Expression Explorer milestone)
+
+## Current state (Explorer pass)
 
 The existing Explore detail panel is now the **Contextual Expression Explorer** (no new navigation destination): actual meaning (with the example dialogue captioned as illustrative), tone & register with recorded register and limitations/situations where the entry has them, when to use / when not to use, common misunderstandings derived only from the entry's own fields (literal-vs-conversational trap, `whenToAvoid`, multi-register variants, scope limitations), "Same job, different fit" alternatives from curated groups in `src/data/alternatives.json` (each note built from the alternative's recorded register/intent/`whenToUse`, clickable to inspect that expression), the existing same-form register comparisons, and one recall challenge per expression. Recall challenges reuse the expression's Situation Practice scenario for the 17 expressions that have one; the other 21 get a description-matching challenge whose options are verbatim `whenToUse` texts from the dataset. Answers show register/intent feedback, move focus to the feedback heading, and record through the existing spaced review (scenario-kind answers also increment contextual counters). Detail actions: Listen (existing speech), Save to Collection (existing), "Try its situation" (scenario expressions only) and "Practice this expression", both launching Practice via a one-shot storage preference that Practice consumes and clears on first render — scenario launches open Situation Practice on that scenario, expression launches put that expression first in Reveal.
 

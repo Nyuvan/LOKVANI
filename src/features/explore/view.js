@@ -2,8 +2,9 @@ import { toggleSave, recordExplored, recordPracticeResult, setPracticeFocus, con
 import { escapeHtml, updateSavedBadges } from "../../components/nav.js";
 import { renderExpressionCard, renderDetailPanel, bindSpeechButton } from "../../components/expressionCard.js";
 import { animateDetailReveal } from "../../js/animations.js";
+import { stopSpeech } from "../../js/speech.js";
 import { renderAtlasSection } from "./atlasSection.js";
-import { buildMisunderstandings, buildRecallChallenge, evaluateRecall, findScenarioFor, getAlternatives } from "./explorerEngine.js";
+import { buildMisunderstandings, buildRecallChallenge, deriveRegisterOptions, evaluateRecall, findScenarioFor, getAlternatives } from "./explorerEngine.js";
 
 export function renderExploreView(root, expressions, initialFocusId = null, atlasThemes = [], scenarios = [], alternativeGroups = []) {
   const byId = new Map(expressions.map((e) => [e.id, e]));
@@ -11,7 +12,7 @@ export function renderExploreView(root, expressions, initialFocusId = null, atla
   const pendingExploreFocus = initialFocusId || consumeExploreFocus();
   if (pendingExploreFocus && byId.has(pendingExploreFocus)) initialFocusId = pendingExploreFocus;
   const categories = ["All", ...new Set(expressions.map((e) => e.category))];
-  const registers = ["All", "casual", "polite", "formal", "code-switched"];
+  const registers = deriveRegisterOptions(expressions);
 
   const state = {
     query: "",
@@ -73,6 +74,9 @@ export function renderExploreView(root, expressions, initialFocusId = null, atla
   root.appendChild(shell);
 
   function renderResultsOnly() {
+    // Detail content is about to be replaced wholesale: stop any speech first
+    // so audio never outlives its Listen/Stop controls or writes to detached DOM.
+    stopSpeech();
     const filtered = getFiltered();
     const selectedExpr = filtered.find((expr) => expr.id === state.selectedId) || filtered[0] || null;
     state.selectedId = selectedExpr?.id || null;

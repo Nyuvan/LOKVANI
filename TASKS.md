@@ -23,6 +23,12 @@
 - [x] Daily session: ≤3 contextual-recall + ≤2 Situation Practice questions drawn due-first (new expressions when nothing is due), answered in-page through the existing engines and recorded via `recordPracticeResult`, ending in a completion summary with missed-expression follow-ups.
 - [x] Progress insights from the capped activity log appended by the single recording path: last-7-days vs prior-week accuracy (both windows required), active days, hardest expressions, expressions becoming easier, recent activity.
 - [x] Data-derived pathways (everyday, academic, workplace, respectful, code-switching) computed from scenario categories and recorded register, with per-pathway attempted/mastered counts and Explore launches.
+- [x] Linguistic audit of all 38 entries + 17 scenarios recorded in `AUDIT.md` (consistent material / clarifications / fluent-review queue / unsupported claims / duplication), with every entry marked `reviewStatus: "pending-human-review"`.
+- [x] Evidence model: optional per-entry `sources` only where the entry's own note names a work (4 entries; no invented publishers/URLs), validator schema + universal-geography claim rejection, sources shown in the Explorer only when present, plain-language evidence/review explanation on About.
+- [x] Softened three unsupported geography claims (`slang-bole-to`, `slang-jugaad`, `manage-ho-jayega`) instead of rewriting flagged-but-unadjudicated material.
+- [x] Speech quality: pure/testable Hindi voice picker, one-time wait for asynchronously loading voices before fallback, Stop control, and honest "device text-to-speech, not a recording" labelling with transliteration fallback.
+- [x] Explore register filter derived from data (fixes unreachable `intimate` register).
+- [x] Independent-review corrections: session-guarded speech (stale callbacks, pending voice waits, stop-on-rerender/navigation), shared per-card Listen/Stop in My Collection, mandatory `reviewStatus`, shared claim detection (`scripts/claimCheck.js`) over entries/scenarios/atlas with acknowledged pending claims printed as warnings and queued in `AUDIT.md` §4, source `publisher`/https rendering, corrected `slang-jugaad`/`slang-bole-to` references and `AUDIT.md` grammar-note count (7 generic + 2 named), de-brittled evidence tests + speech regression tests.
 
 ## Remaining verification / product work
 - [ ] Install locked dependencies and run a production Vite build. _(Ran successfully in the Situation Practice and review passes on this machine; keep verifying on other machines.)_
@@ -31,3 +37,6 @@
 - [ ] Test local-storage unavailable/corrupt/quota-exceeded cases in a browser.
 - [ ] Review expression-level evidence and references; schema validation does not verify linguistic truth or source quality.
 - [ ] Conduct learner testing and measure whether users can choose context-appropriate expressions more accurately.
+- [ ] (Low, from acceptance audit) Collection speech: starting playback on one saved card leaves another card's Stop enabled/feedback stale — sync Stop/feedback state across cards when a new playback session supersedes the old one.
+- [ ] (Low, from acceptance audit) Atlas claim acknowledgements in `scripts/claimCheck.js` are theme-wide (`atlas:<themeId>`) rather than field-exact, and the key-format comment does not match; tighten to per-field keys if atlas text grows.
+- [ ] (Low, from acceptance audit) Add a UI-level regression test for stop-speech-on-rerender/navigation (currently covered at unit level for the session mechanism plus manual browser QA only).

@@ -4,6 +4,12 @@
 
 import { buildOptions, evaluateScenario, shuffleWith } from "../practice/scenarioEngine.js";
 
+// Register chips for the Explorer filter bar, derived from the data actually
+// rendered so every recorded register (including "intimate") is reachable.
+export function deriveRegisterOptions(expressions) {
+  return ["All", ...new Set(expressions.map((e) => e.register).filter(Boolean))];
+}
+
 // Other expressions doing the same communicative job, from curated groups.
 // differenceNote is built from the alternative's own recorded fields.
 export function getAlternatives(expr, byId, groups = [], limit = 3) {

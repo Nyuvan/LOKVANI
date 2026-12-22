@@ -1,6 +1,54 @@
+# Handoff — 2026-12-22 (Linguistic Credibility milestone — independent-review corrections)
+
+## Correction pass (latest, 2026-12-22)
+
+All nine findings from an independent senior review were corrected; no features removed, no storage change, no new dependencies, nothing committed.
+
+- **Speech sessions** (`src/js/speech.js`): module session counter + pending-wait handle. New request/Stop/re-render/navigation invalidates the prior session and clears pending `voiceschanged` waits; stale `onend`/`onerror` (incl. browser "interrupted" cancellation) can no longer overwrite current feedback or report as failure. Regression tests reproduce A-cancelled-then-B, stop invalidation, and superseded voice waits.
+- **Lifecycle**: `renderResultsOnly()` (Explore) and Collection `render()` call `stopSpeech()` before replacing DOM; `main.js` `navigate()` stops speech before swapping views; DOM callbacks guard `isConnected`.
+- **Collection**: per-card Listen/Stop/feedback via the shared `bindSpeechButton` (selector-parameterised), device-TTS disclosure on the page, fallback wording is now position-neutral ("transliteration shown with the entry").
+- **Evidence validation**: `reviewStatus` mandatory+valid on every entry (still all `pending-human-review` — nothing marked human-reviewed). Claim detection unified in `scripts/claimCheck.js` (validator + tests import the same patterns): universal ("almost all age groups and regions", "almost any situation") and frequency ("very common", "widely documented/noted/considered/used", "extremely widespread", "common across/in urban…") patterns over entry language fields, scenario situation/whyCorrect/evidenceNote/distractor notes, and atlas text. The 24 current hits are acknowledged by exact field, printed as validator warnings, and queued in `AUDIT.md` §4 — unacknowledged new matches fail validation; stale acknowledgements fail tests.
+- **Data/docs fixes**: `slang-jugaad` dropped the dead "see evidence note" pointer; `slang-bole-to` "below"→"above" (scope note renders above); sources render `publisher` + escaped https link (`rel="noopener noreferrer"`, non-https suppressed) and never an empty section; `AUDIT.md` §5 corrected to 7 generic grammar/dictionary notes + 2 named (*Teach Yourself Hindi*); §4 now lists every acknowledged claim incl. `slang-pakka`, `koi-baat-nahi`, `are-yaar` (Kachru), atlas themes and the classroom distractor note.
+- **Tests**: evidence tests no longer snapshot all-pending/exactly-four-sources; register test calls `deriveRegisterOptions` (moved to `explorerEngine.js`, same helper the view renders); source-rendering test covers publisher/url escaping and empty-section suppression. 36 tests total.
+
+### Verified (correction pass, actually executed)
+- `npm run validate:data` — pass with 24 acknowledged-claim warnings listed.
+- `npm test` — 36/36 pass. `npm run build` — pass.
+- Headless-Chrome production-preview QA at 390×844 and 1280×900, zero console errors/exceptions: Explorer chips incl. `intimate` (isolates अबे), अच्छा source + pending note, मस्त no source list; rapid Listen×2 + Stop and navigate-away-during-speech (to Practice/Learning Hub and back) with no errors; Collection per-card feedback (card 1 gets message, card 2 stays empty) + disclosure; Situation Practice (4 options, answer reveals feedback); Learning Hub; About evidence section; saved entries persist across reload; no horizontal overflow (390/390, 1280/1280).
+- Not verified: audible TTS quality in headless Chrome (utterance errors there are handled as fallback — environment failure, not code failure), Safari/Firefox voices, real touch devices, screen readers. No human linguistic review performed; §4 queue unchanged in substance.
+
+---
+
+## Current state (Linguistic Credibility pass)
+
+Enhancement-only pass; no features removed, no storage change, no new dependencies. Headline: a structured audit (`AUDIT.md`) plus an explicit, validator-enforced evidence model, with fixes limited to what the audit confirms.
+
+- **Audit** (`AUDIT.md`): scripted + manual inspection of all 38 entries and 17 scenarios. Confirmed sound: Devanagari headwords throughout, no duplicate glosses, internally consistent register/use guidance, scenario same-register distractors are all intent mismatches with written explanations, evidence-label conventions hold (30 documented / 6 illustrative / 2 variable; scenarios uniformly illustrative). Flagged for fluent-speaker review (left as written, all entries now `reviewStatus: "pending-human-review"`): regional associations (`slang-abe` North Indian / male-peer claims, `slang-bole-to` Bambaiya), frequency adverbs ("very common", "extremely widespread", "widely observed"), generational labels ("Gen Z" etc.), and the slang/expressions field asymmetry (12 slang entries without literal glosses — not invented).
+- **Evidence model**: optional `sources[]` on exactly the 4 entries whose existing notes name a work (`accha`, `zara-batana` → *Teach Yourself Hindi*; `slang-jugaad`, `slang-timepass` → *Oxford English Dictionary*); no publishers/URLs added where the dataset supplies none. Explorer lists sources only when present plus a one-line pending-review note; About gained a plain-language evidence/review/speech section. Validator now schema-checks `sources`/`reviewStatus` and rejects universal-geography phrases ("across India", "pan-India", "most Indians", "across North India", …) in user-facing fields.
+- **Claim softening (3, audit-confirmed unsupported):** `slang-bole-to` nationwide-recognition claim, `slang-jugaad` "across North India" scope, `manage-ho-jayega` "urban India" geography — each narrowed to what the entry's own evidence supports.
+- **Speech** (`src/js/speech.js`): pure exported `pickHindiVoice` (exact `hi-IN` → any `hi-*`), one-time ≤900 ms wait for `voiceschanged` when the voice list is empty before transliteration fallback, exported `stopSpeech`, Stop button in the detail toolbar enabled only while speaking, and honest labelling ("browser Hindi voice (device text-to-speech — not a native-speaker recording)") in the toolbar aria-label and feedback hint. No audio files, no fabricated recordings, no listening-quiz duplication (the existing recall challenge already covers listen-then-answer learning value via the adjacent Listen button).
+- **Explore register filter** now derived from data — the `intimate` register (`slang-abe`) was previously unreachable by filtering.
+
+## Verified (credibility pass, actually executed)
+- `npm run validate:data` passed, including new sources/reviewStatus/claim checks.
+- `npm test` passed: 30 tests (6 new: evidence schema + exact 4-entry source set, banned-claim scan over entries and scenarios, Devanagari/gloss-uniqueness/register vocabulary, voice-picker precedence, unsupported-speech and no-Hindi-voice fallbacks).
+- `npm run build` passed (29 modules).
+- Headless Chrome via DevTools Protocol at 390×844 and 1280×900, zero console errors/exceptions:
+  - Register chips now include `intimate`; selecting it shows exactly 1 entry (अबे) with detail focused.
+  - अच्छा detail shows the *Teach Yourself Hindi* source and the pending-review note; जुगाड़ (slang-jugaad) shows its Oxford source; मस्त (slang-mast, no sources) shows no source list — no empty section, no horizontal overflow (390/390, 1280/1280).
+  - Listen in headless Chrome: graceful "Audio playback failed in this browser. Refer to the transliteration guide above." with Stop correctly disabled after the failed start (headless Chrome reported 199 voices but utterance errored — treated as environment failure, not a code failure).
+  - Learning Hub, Practice (Situation Practice 4 options), Collection, About (new evidence section present) all render; saving अच्छा persists across reload.
+
+## Not verified (credibility pass)
+- **No fluent-speaker/human linguistic review was performed** — every entry remains `pending-human-review`; AUDIT.md §4 is the review queue. Nothing in this pass should be read as independent verification.
+- Actual audible Hindi TTS playback quality (headless utterance errored; device-dependent), Safari/Firefox voices, real touch devices, screen-reader speech.
+- Transliteration accuracy and Hindi grammar beyond the scripted consistency checks — precisely the human-review backlog.
+
+---
+
 # Handoff — 2026-12-22 (Learning Hub milestone)
 
-## Current state (latest pass)
+## Current state (Learning Hub pass)
 
 LOKVANI now has a fifth destination, **Learning Hub** (`#learn`, linked in desktop/mobile nav and footer), built entirely on the existing state — no new scheduler, counters, or progress store:
 

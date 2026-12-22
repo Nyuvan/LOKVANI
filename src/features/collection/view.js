@@ -6,14 +6,16 @@ import {
   clearExploredHistory,
 } from "../../js/storage.js";
 import { escapeHtml, updateSavedBadges } from "../../components/nav.js";
-import { renderEvidenceBadge } from "../../components/expressionCard.js";
-import { speakHindi } from "../../js/speech.js";
+import { renderEvidenceBadge, bindSpeechButton } from "../../components/expressionCard.js";
+import { stopSpeech } from "../../js/speech.js";
 
 export function renderCollectionView(root, expressions, onOpenInExplore) {
   const byId = new Map(expressions.map((e) => [e.id, e]));
   let searchQuery = "";
 
   function render() {
+    // Re-rendering replaces every card (and its Stop control): stop speech first.
+    stopSpeech();
     const savedList = getSavedEntries()
       .map((entry) => ({ ...entry, expr: byId.get(entry.id) }))
       .filter((entry) => Boolean(entry.expr));
@@ -119,17 +121,19 @@ export function renderCollectionView(root, expressions, onOpenInExplore) {
 
                 <div class="expr-card-footer">
                   <div class="expr-actions">
-                    <button type="button" class="btn btn-sm" data-pb-speak="${escapeHtml(expr.hindi)}">Listen</button>
+                    <button type="button" class="btn btn-sm" data-pb-speak="${escapeHtml(expr.hindi)}" aria-label="Listen to ${escapeHtml(expr.transliteration)} with your browser's Hindi voice (text-to-speech, not a recording)">Listen</button>
+                    <button type="button" class="btn btn-sm" data-pb-stop disabled>Stop</button>
                     <button type="button" class="btn btn-sm" data-pb-open="${escapeHtml(id)}">Open in Explore</button>
                   </div>
                   <button type="button" class="btn btn-sm" data-pb-remove="${escapeHtml(id)}">Remove</button>
                 </div>
+                <p class="speech-feedback" data-pb-feedback role="status" aria-live="polite" style="margin-top:0.5rem;"></p>
               </article>
             `
               )
               .join("")}
           </div>
-          <p class="speech-feedback" id="pb-speech-feedback" role="status" aria-live="polite" style="margin-top:0.75rem;"></p>
+          <p class="subtle" style="margin-top:0.75rem;font-size:0.8rem;">Listen uses your browser's built-in Hindi text-to-speech voice — a pronunciation aid, not a native-speaker recording. If no Hindi voice is installed, use the transliteration shown on each card.</p>
         `
         }
 
@@ -214,13 +218,13 @@ export function renderCollectionView(root, expressions, onOpenInExplore) {
       });
     });
 
-    root.querySelectorAll("[data-pb-speak]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const text = btn.getAttribute("data-pb-speak");
-        const feedback = root.querySelector("#pb-speech-feedback");
-        speakHindi(text, (res) => {
-          if (feedback) feedback.textContent = res.message || "";
-        });
+    // One Listen/Stop/feedback group per saved card: feedback for card A can
+    // never be overwritten by playback started from card B.
+    root.querySelectorAll("[data-phrasebook-id]").forEach((card) => {
+      bindSpeechButton(card, {
+        speak: "[data-pb-speak]",
+        stop: "[data-pb-stop]",
+        feedback: "[data-pb-feedback]",
       });
     });
 

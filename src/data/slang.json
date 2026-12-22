@@ -12,9 +12,16 @@
     "exampleConversation": "A: “How did you prop up the projector?” — B: “Two textbooks and a mug—pure jugāṛ!”",
     "whenToUse": "Use with friends, classmates, or teammates when praising clever improvisation.",
     "whenToAvoid": "Avoid in formal engineering, safety, or compliance reports where 'improvised workaround' sounds risky.",
-    "limitations": "Widely understood across North India and Indian English; less formal than 'prabandh' (arrangement).",
+    "limitations": "Understood in Indian English; less formal than 'prabandh' (arrangement). Regional spread not independently verified.",
     "evidenceStatus": "documented",
-    "evidenceNote": "Entered mainstream Indian English and Oxford English Dictionary; everyday example is illustrative."
+    "reviewStatus": "pending-human-review",
+    "evidenceNote": "Entered mainstream Indian English and Oxford English Dictionary; everyday example is illustrative.",
+    "sources": [
+      {
+        "title": "Oxford English Dictionary",
+        "note": "Named in this entry's evidence note for the word's entry into mainstream Indian English; the example dialogue is illustrative."
+      }
+    ]
   },
   {
     "id": "slang-mast",
@@ -31,6 +38,7 @@
     "whenToAvoid": "Avoid in formal essays, speeches, or serious professional evaluations—use 'bahut acchā' or 'uttam' instead.",
     "limitations": "Very common across urban and semi-urban Hindi; primarily informal.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Long-established colloquial Hindi/Urdu adjective; dialogue example is illustrative."
   },
   {
@@ -48,6 +56,7 @@
     "whenToAvoid": "Never use with elders, professors, or clients—telling a boss 'chill kar' sounds disrespectful.",
     "limitations": "Mainly urban and youth-leaning; 'chill karo' is slightly softer than 'chill kar'.",
     "evidenceStatus": "illustrative",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Reflects the documented English-stem + Hindi 'karnā' pattern; specific dialogue is illustrative."
   },
   {
@@ -65,6 +74,7 @@
     "whenToAvoid": "Avoid in formal workplace emails or with older relatives who may not follow the idiom.",
     "limitations": "Strongly associated with college and young-adult urban Hinglish.",
     "evidenceStatus": "illustrative",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Widely observed in urban Indian college slang; no formal corpus frequency data claimed."
   },
   {
@@ -82,6 +92,7 @@
     "whenToAvoid": "Avoid in professional settings or with acquaintances—it can sound catty or rude.",
     "limitations": "Common in urban college/youth slang; generational and informal.",
     "evidenceStatus": "variable",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Usage and exact nuance ('acting pricey' vs 'hogging attention') vary across friend groups; illustrative example."
   },
   {
@@ -99,6 +110,7 @@
     "whenToAvoid": "In formal contracts or executive meetings, use 'niścit' or 'confirm' instead.",
     "limitations": "Understood across almost all age groups and regions in Hindi.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Standard colloquial Hindi usage documented in general Hindi dictionaries."
   },
   {
@@ -116,6 +128,7 @@
     "whenToAvoid": "Not meant for spoken formal conversation or professional chats.",
     "limitations": "Fast-moving internet slang; primarily Gen Z / social-media users.",
     "evidenceStatus": "variable",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Internet meme spelling whose popularity shifts rapidly online; illustrative example."
   },
   {
@@ -134,6 +147,7 @@
     "whenToAvoid": "Younger urban men sometimes prefer 'bhaiya' or 'bro' offline; 'bhāīsāhab' can sound slightly old-school in peer banter.",
     "limitations": "Meaning splits sharply between traditional polite address and modern meme reaction.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Traditional polite vocative is documented; ironic/dramatic meme usage is illustrative of current social media."
   },
   {
@@ -151,7 +165,14 @@
     "whenToAvoid": "Don't call someone's serious work or relationship 'timepass'—it sounds insulting.",
     "limitations": "Extremely widespread across Indian English and Hinglish.",
     "evidenceStatus": "documented",
-    "evidenceNote": "Well-documented Indian English / Hinglish lexical item (e.g., Oxford / Indian English references)."
+    "reviewStatus": "pending-human-review",
+    "evidenceNote": "Well-documented Indian English / Hinglish lexical item (e.g., Oxford / Indian English references).",
+    "sources": [
+      {
+        "title": "Oxford English Dictionary",
+        "note": "Named in this entry's evidence note (\"Oxford / Indian English references\") for the item's documentation; the example dialogue is illustrative."
+      }
+    ]
   },
   {
     "id": "slang-sorted-hai",
@@ -168,6 +189,7 @@
     "whenToAvoid": "Avoid in formal written Hindi reports; use 'vyavasthit hai' or 'tay hai'.",
     "limitations": "Very common in urban workplaces and college groups.",
     "evidenceStatus": "illustrative",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Follows documented Hinglish adjective + 'hai' pattern; example is illustrative."
   },
   {
@@ -185,6 +207,7 @@
     "whenToAvoid": "Avoid in formal or older family settings where the slang won't land.",
     "limitations": "Generational (Gen Z and millennials in urban areas).",
     "evidenceStatus": "illustrative",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Illustrative example of global English slang integrated via Hindi light verb 'karnā'."
   },
   {
@@ -198,10 +221,11 @@
     "tone": "Street-smart, rhythmic, playful",
     "contextualMeaning": "A hallmark of Bambaiya Hindi (Mumbai colloquial Hindi), popularized widely through Hindi cinema. Works like 'you know, like...' or 'meaning...'.",
     "exampleConversation": "A: “What kind of place is it?” — B: “Bole to, ekdum peaceful.”",
-    "whenToUse": "Used affectionately or playfully in casual banter; widely recognized across India thanks to films.",
+    "whenToUse": "Used affectionately or playfully in casual banter. It carries a Mumbai colloquial flavour — see the scope note above.",
     "whenToAvoid": "Avoid in formal settings or if you're trying to speak neutral standard Hindi—it carries a strong Mumbai colloquial flavor.",
     "limitations": "Associated specifically with Mumbai / Bambaiya Hindi and film-influenced casual speech.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Widely documented as a characteristic marker of Bambaiya Hindi (Mumbai colloquial Hindi) and Hindi cinema."
   },
   {
@@ -219,6 +243,7 @@
     "whenToAvoid": "Never use with strangers, elders, teachers, or coworkers—it is widely considered rude outside close friendships.",
     "limitations": "Strongly North Indian colloquial; high risk of offending if misjudged.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Well-documented North Indian colloquial vocative with sharp social-boundary sensitivity."
   }
 ]

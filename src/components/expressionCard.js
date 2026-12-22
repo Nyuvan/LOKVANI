@@ -1,5 +1,5 @@
 import { isSaved } from "../js/storage.js";
-import { speakHindi } from "../js/speech.js";
+import { speakHindi, stopSpeech } from "../js/speech.js";
 import { escapeHtml } from "./nav.js";
 
 export function renderEvidenceBadge(expr) {
@@ -114,8 +114,18 @@ export function renderDetailPanel(
             class="btn btn-sm"
             data-action="speak"
             data-hindi="${escapeHtml(expr.hindi)}"
+            aria-label="Listen to ${escapeHtml(expr.transliteration)} with your browser's Hindi voice (text-to-speech, not a recording)"
           >
             Listen (Hindi)
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm"
+            data-action="stop-speech"
+            id="speech-stop-btn"
+            disabled
+          >
+            Stop
           </button>
           <button
             type="button"
@@ -133,7 +143,7 @@ export function renderDetailPanel(
           }
           <button type="button" class="btn btn-sm ${hasScenario ? "" : "btn-primary"}" data-action="practice-expression" data-id="${escapeHtml(expr.id)}">Practice this expression</button>
         </div>
-        <p class="speech-feedback" id="speech-feedback" role="status" aria-live="polite"></p>
+        <p class="speech-feedback" id="speech-feedback" role="status" aria-live="polite">Browser Hindi voice (device text-to-speech — not a native-speaker recording). If no Hindi voice is installed, use the transliteration above.</p>
       </div>
 
       <div class="detail-section">
@@ -346,22 +356,57 @@ export function renderDetailPanel(
       <div class="detail-section" style="margin-bottom:0;margin-top:1rem;">
         <h3 class="detail-section-title">Source &amp; Evidence Note</h3>
         <p class="muted" style="font-size:0.85rem;">${escapeHtml(expr.evidenceNote)}</p>
+        ${
+          Array.isArray(expr.sources) && expr.sources.length
+            ? `
+          <ul class="source-list">
+            ${expr.sources
+              .map((src) => {
+                const byline = [src.author, src.publisher].filter(Boolean).map(escapeHtml).join(", ");
+                const link =
+                  typeof src.url === "string" && src.url.startsWith("https://")
+                    ? ` <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer">publisher page</a>`
+                    : "";
+                return `<li><strong>${escapeHtml(src.title)}</strong>${byline ? ` — ${byline}` : ""}${link}${src.note ? `<br><span class="subtle">${escapeHtml(src.note)}</span>` : ""}</li>`;
+              })
+              .join("")}
+          </ul>`
+            : ""
+        }
+        ${
+          expr.reviewStatus === "pending-human-review"
+            ? `<p class="subtle" style="font-size:0.8rem;margin-top:0.4rem;">Not yet independently reviewed by a fluent-speaker panel; examples are illustrative unless the note above says otherwise.</p>`
+            : ""
+        }
       </div>
     </aside>
   `;
 }
 
-export function bindSpeechButton(container) {
-  const feedback = container.querySelector("#speech-feedback");
-  const speakBtn = container.querySelector('[data-action="speak"]');
+// Shared Listen/Stop binding for Explorer and My Collection. Selectors let
+// Collection bind one pair per saved card instead of one shared feedback line.
+export function bindSpeechButton(
+  container,
+  { speak = '[data-action="speak"]', stop = '[data-action="stop-speech"]', feedback = "#speech-feedback" } = {}
+) {
+  const feedbackEl = container.querySelector(feedback);
+  const speakBtn = container.querySelector(speak);
+  const stopBtn = container.querySelector(stop);
   if (!speakBtn) return;
 
   speakBtn.addEventListener("click", () => {
-    const text = speakBtn.getAttribute("data-hindi");
+    const text = speakBtn.getAttribute("data-hindi") ?? speakBtn.getAttribute("data-pb-speak");
     speakHindi(text, (res) => {
-      if (feedback) {
-        feedback.textContent = res.message || "";
-      }
+      // The panel may have been re-rendered (which stops speech); never write
+      // to a detached node.
+      if (feedbackEl?.isConnected) feedbackEl.textContent = res.message || "";
+      if (stopBtn?.isConnected) stopBtn.disabled = !res.speaking;
     });
+  });
+
+  stopBtn?.addEventListener("click", () => {
+    stopSpeech();
+    if (feedbackEl?.isConnected) feedbackEl.textContent = "Playback stopped.";
+    if (stopBtn.isConnected) stopBtn.disabled = true;
   });
 }

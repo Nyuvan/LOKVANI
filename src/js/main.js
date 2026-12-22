@@ -10,6 +10,7 @@ import { renderPracticeView } from "../features/practice/view.js";
 import { renderLearnView } from "../features/learn/view.js";
 import { renderAboutView } from "../features/about/view.js";
 import { getLastView, setLastView } from "./storage.js";
+import { stopSpeech } from "./speech.js";
 import { initViewAnimations } from "./animations.js";
 
 const VALID_VIEWS = new Set(["explore", "collection", "practice", "learn", "about"]);
@@ -31,6 +32,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function navigate(viewName, { focusExpressionId = null, updateHash = true } = {}) {
+    // Leaving a view removes its Listen/Stop controls; stop speech (and any
+    // pending voice-load wait) before the old view is replaced.
+    stopSpeech();
     const view = VALID_VIEWS.has(viewName) ? viewName : "explore";
     setLastView(view);
     setActiveNav(view);

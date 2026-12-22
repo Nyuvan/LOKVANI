@@ -40,7 +40,11 @@
     ],
     "codeSwitchNote": "Often opens English sentences in Indian bilingual speech ('Acchā, so what's the plan?') to signal you are listening or pivoting.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "General pattern documented in standard Hindi reference grammars (e.g., Snell & Weightman, Teach Yourself Hindi); dialogue examples are illustrative.",
+    "sources": [
+      { "title": "Teach Yourself Hindi", "author": "Rupert Snell & Simon Weightman", "note": "Named in this entry's evidence note as a reference grammar for the pattern; dialogue examples remain illustrative." }
+    ],
     "atlasTags": ["contextual-hindi", "code-switching", "conversational-intent"]
   },
   {
@@ -84,6 +88,7 @@
     ],
     "codeSwitchNote": "Often pairs with English wrap-ups ('Ṭhīk hai, see you') to soften an abrupt ending.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Core everyday Hindi expression; prosodic contrast between warm agreement and reluctant closure is widely noted in spoken usage.",
     "atlasTags": ["contextual-hindi", "conversational-intent", "formal-vs-casual"]
   },
@@ -128,6 +133,7 @@
     ],
     "codeSwitchNote": "'Bas' frequently comes right before English phrases ('Bas, two minutes', 'Bas, I'm done') to mean 'just' or 'that's all'.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Standard Hindi/Urdu lexical item documented across introductory grammars; bilingual example is illustrative.",
     "atlasTags": ["contextual-hindi", "code-switching", "conversational-intent"]
   },
@@ -172,6 +178,7 @@
     ],
     "codeSwitchNote": "Often used as a quick Hindi reassurance before switching to English.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Common colloquial idiom in spoken Hindi; bilingual dialogue is illustrative.",
     "atlasTags": ["contextual-hindi", "conversational-intent"]
   },
@@ -216,6 +223,7 @@
     ],
     "codeSwitchNote": "'Bākī dekh lenge' ('we'll handle the rest') often attaches to English action plans.",
     "evidenceStatus": "illustrative",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "The core idiom dekh lenā is standard Hindi; the workplace code-switched examples are illustrative.",
     "atlasTags": ["contextual-hindi", "code-switching", "conversational-intent"]
   },
@@ -260,6 +268,7 @@
     ],
     "codeSwitchNote": "Often shortened to 'koī nahīn' in fast speech or blended as 'koī bāt nahīn, happens'.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Standard everyday Hindi phrase; clipped 'koī nahīn' is common in informal urban speech.",
     "atlasTags": ["formal-vs-casual", "variation", "conversational-intent"]
   },
@@ -304,7 +313,11 @@
     ],
     "codeSwitchNote": "English nouns ('meeting', 'station', 'location') fit naturally into this frame.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Imperative politeness scaling (-nā / -o / -iye / -iyegā) is documented in standard Hindi grammars (Snell & Weightman).",
+    "sources": [
+      { "title": "Teach Yourself Hindi", "author": "Rupert Snell & Simon Weightman", "note": "Named in this entry's evidence note for imperative politeness scaling." }
+    ],
     "atlasTags": ["formal-vs-casual", "conversational-intent", "variation"]
   },
   {
@@ -348,6 +361,7 @@
     ],
     "codeSwitchNote": "Bilingual speakers often mix 'Āp kī flight kab hai?' ('When is your flight?').",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "The tū / tum / āp pronoun system and its social rules are foundational in Hindi grammar and sociolinguistics.",
     "atlasTags": ["formal-vs-casual", "variation", "conversational-intent"]
   },
@@ -392,6 +406,7 @@
     ],
     "codeSwitchNote": "'Lunch kar liyā?' and 'Dinner ho gayā?' show how English nouns pair with Hindi verbs.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Asking about meals as a greeting of care is widely noted across South Asian languages; Hinglish examples are illustrative.",
     "atlasTags": ["conversational-intent", "code-switching", "formal-vs-casual"]
   },
@@ -436,6 +451,7 @@
     ],
     "codeSwitchNote": "'Yār' is one of the most common Hindi words slipped into Indian English sentences.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Widely documented in studies of Hinglish and Indian English discourse particles (e.g., Kachru).",
     "atlasTags": ["code-switching", "contextual-hindi", "formal-vs-casual"]
   },
@@ -480,6 +496,7 @@
     ],
     "codeSwitchNote": "Bilingual speakers often add an English time boundary after 'dekhte hain' when they want to stay warm but clear.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Indirect deferral via 'dekhte hain' is a well-known conversational pattern in spoken Hindi.",
     "atlasTags": ["conversational-intent", "contextual-hindi"]
   },
@@ -524,6 +541,7 @@
     ],
     "codeSwitchNote": "Frequently replaces 'I mean' at the start of English sentences.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Standard Hindi lexical item whose conversational 'I mean' role is common across spoken Hindi and Hinglish.",
     "atlasTags": ["contextual-hindi", "code-switching", "conversational-intent"]
   },
@@ -568,6 +586,7 @@
     ],
     "codeSwitchNote": "English words like 'minute', 'second', and 'check' are completely natural in everyday Hindi.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Standard imperative forms and well-attested borrowing of English time units in spoken Hindi.",
     "atlasTags": ["formal-vs-casual", "code-switching", "variation"]
   },
@@ -612,6 +631,7 @@
     ],
     "codeSwitchNote": "Often used like 'totally' or '100%' at the start of English replies.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Standard Hindi/Urdu adverb documented in general dictionaries and grammars.",
     "atlasTags": ["contextual-hindi", "code-switching", "formal-vs-casual"]
   },
@@ -628,7 +648,7 @@
     "tone": "Resourceful, reassuring, informal to semi-formal",
     "contextualMeaning": "Takes the English word 'manage' and pairs it with Hindi 'ho jāegā' ('will happen'), which feels calmer and less stressful than saying 'we will manage it'.",
     "exampleConversation": "A: “There are only four chairs for five people.” — B: “Koi bāt nahīn, manage ho jāegā.”",
-    "whenToUse": "Very natural in urban India across offices, families, and travel plans.",
+    "whenToUse": "Very natural in everyday Hinglish across offices, families, and travel plans.",
     "whenToAvoid": "In formal written Hindi or with people who prefer pure Hindi, say 'prabandh ho jāegā' or 'sambhal jāegā'.",
     "linguisticNote": "Productive bilingual conjunct-verb pattern: English verb/noun stem + Hindi light verb (karnā / honā).",
     "comparisons": [
@@ -656,6 +676,7 @@
     ],
     "codeSwitchNote": "Shows the core Hinglish pattern of pairing English action words with Hindi 'karnā' (to do) or 'honā' (to happen).",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Bilingual conjunct verbs (English stem + Hindi light verb) are documented in Hindi–English code-switching literature (e.g., Kachru); examples are illustrative.",
     "atlasTags": ["code-switching", "variation"]
   },
@@ -700,6 +721,7 @@
     ],
     "codeSwitchNote": "Often followed in urban homes by 'Kuch lenge? Tea, coffee, water?'",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Traditional Hindi hospitality expression with standard register variants.",
     "atlasTags": ["formal-vs-casual", "conversational-intent"]
   },
@@ -744,6 +766,7 @@
     ],
     "codeSwitchNote": "'Sorry' and 'Thank you' are widely used even by speakers who otherwise speak mostly Hindi.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Standard Hindi repair phrase; borrowing of English 'sorry' as a soft conversational apology is common in urban speech.",
     "atlasTags": ["code-switching", "formal-vs-casual", "conversational-intent"]
   },
@@ -788,6 +811,7 @@
     ],
     "codeSwitchNote": "'Aur batāo' and 'kyā hāl hai' often follow an English 'Hey!' in chat messages.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Standard colloquial Hindi greeting with well-established formal counterpart.",
     "atlasTags": ["formal-vs-casual", "code-switching"]
   },
@@ -832,6 +856,7 @@
     ],
     "codeSwitchNote": "'Tension mat lo' and 'stress mat lo' are everyday Hinglish equivalents.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Standard Hindi reassurance forms; Hinglish 'stress mat lo' example is illustrative.",
     "atlasTags": ["formal-vs-casual", "code-switching", "conversational-intent"]
   },
@@ -876,6 +901,7 @@
     ],
     "codeSwitchNote": "Bilingual speakers often put 'thoṛā sā' right before English adjectives ('thoṛā sā expensive', 'thoṛā sā rushed').",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "The softening particle sā/sī/se is documented in standard Hindi reference grammars.",
     "atlasTags": ["contextual-hindi", "code-switching", "conversational-intent"]
   },
@@ -920,6 +946,7 @@
     ],
     "codeSwitchNote": "Pairs easily with English nouns ('backup', 'draft', 'adapter').",
     "evidenceStatus": "illustrative",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "The idiom 'kām cal jānā' is standard Hindi; the workplace code-switched example is illustrative.",
     "atlasTags": ["contextual-hindi", "code-switching"]
   },
@@ -964,6 +991,7 @@
     ],
     "codeSwitchNote": "English 'Thank you' has become the default casual thanks in urban Hindi–English speech.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "The formality of 'dhanyavād' in intimate Hindi contexts and widespread use of English 'thank you' are well documented in Hindi pragmatics.",
     "atlasTags": ["formal-vs-casual", "code-switching", "variation", "conversational-intent"]
   },
@@ -1008,6 +1036,7 @@
     ],
     "codeSwitchNote": "Works like 'Maybe...' or 'Could be...' at the start of an English explanation.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Standard Hindi modal construction documented in introductory grammars.",
     "atlasTags": ["contextual-hindi", "code-switching"]
   },
@@ -1052,6 +1081,7 @@
     ],
     "codeSwitchNote": "Shows how Hindi gender agreement (āyā vs āī) stays intact even in quick Hinglish replies.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Use of past-tense 'āyā/āī' for immediate arrival is documented in Hindi reference grammars.",
     "atlasTags": ["contextual-hindi", "variation", "formal-vs-casual"]
   },
@@ -1096,6 +1126,7 @@
     ],
     "codeSwitchNote": "Urban speakers often pair 'Excuse me' with 'suniye' or 'bhaiya/dīdī' depending on the setting.",
     "evidenceStatus": "documented",
+    "reviewStatus": "pending-human-review",
     "evidenceNote": "Standard Hindi imperative politeness paradigm (sun / suno / suniye / suniyegā).",
     "atlasTags": ["formal-vs-casual", "conversational-intent"]
   }

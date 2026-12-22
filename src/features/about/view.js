@@ -53,6 +53,16 @@ export function renderAboutView(root, expressions) {
         </section>
 
         <section class="about-card" data-gsap="reveal">
+          <h2>Evidence, Sources &amp; Review Status</h2>
+          <ul class="about-list">
+            <li><strong>Documented usage</strong> follows patterns described in published Hindi/Hinglish references; where an entry's note names a specific work, it is listed under that entry's Source &amp; Evidence Note. Entries without a named source rely on the general documentation stated in their note — no citation is invented to fill the gap.</li>
+            <li><strong>Illustrative examples</strong> (including all example dialogues and Practice scenarios) are teaching examples written to show a pattern. They are not recordings, interviews, or field observations, and LOKVANI claims no speaker interviews, locations, or corpus data.</li>
+            <li><strong>Review status:</strong> entries are currently marked <em>pending human review</em>. No entry should be read as independently verified by a fluent-speaker panel until that status changes.</li>
+            <li><strong>Speech:</strong> the Listen button uses your browser's built-in Hindi text-to-speech voice. It is a pronunciation aid, not a native-speaker recording, and some devices have no Hindi voice installed.</li>
+          </ul>
+        </section>
+
+        <section class="about-card" data-gsap="reveal">
           <h2>Limitations &amp; Uncertainty</h2>
           <p>
             Spoken Hindi varies widely across regions, generations, and communities. This release:

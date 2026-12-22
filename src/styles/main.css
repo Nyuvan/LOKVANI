@@ -1397,6 +1397,17 @@ body {
   margin-top: 0.6rem;
 }
 
+.source-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.source-list li + li {
+  margin-top: 0.35rem;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

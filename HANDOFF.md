@@ -1,3 +1,11 @@
+# Handoff — 2026-12-22 (Milestone 7: submission readiness, docs only)
+
+## Milestone 7 (latest) — demonstration/submission pack
+
+Created `SUBMISSION_REPORT.md` (problem, objectives, how it works, architecture, features, learning methodology, evidence/research limitations, future work), `DEMO_SCRIPT.md` (timed ~5-minute demo ending with the pending-review honesty line, plus recovery notes), `TEACHER_QA.md` (14 likely questions — AI: none; human verification: none yet; testing: 37 automated tests + developer browser QA, no learner testing), and `PRESENTATION_OUTLINE.md` (9 slides). README gained a Submission documents section. No code, data, or review statuses changed; all claims cross-checked against README/ARCHITECTURE/AUDIT and the dataset counts (38 entries, 17 scenarios, 11 alternative groups, 37 tests).
+
+---
+
 # Handoff — 2026-12-22 (Milestone 6: presentation polish)
 
 ## Milestone 6 (latest) — targeted polish after screenshot/CDP inspection

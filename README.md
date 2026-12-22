@@ -10,6 +10,10 @@ LOKVANI is a browser-based Hindi–English contextual language-learning resource
 - **Learning Hub:** Your learning overview in one place — expressions explored/saved, review attempts and recall accuracy, what's due for revision next (prioritised by overdue time, repeated misses and recency), a short "Start today's session" built from due expressions plus Situation Practice, progress over the last two weeks from the recorded activity log, your most difficult expressions, and small pathways (everyday, academic, workplace, respectful, code-switching) built from expressions and scenarios already in the dataset. Attempted / remembered / mastered are labelled honestly (mastery requires 3+ attempts, a correct most-recent answer, and a 7+ day review interval) and empty or legacy history shows an explanation instead of invented trends.
 - **About & Sources:** Read the methodology, evidence labels, and dataset limitations.
 
+## Submission documents
+
+For evaluation and demonstration: `SUBMISSION_REPORT.md` (project report: problem, architecture, learning methodology, evidence limitations), `DEMO_SCRIPT.md` (~5-minute live demonstration script with timings and recovery notes), `TEACHER_QA.md` (likely evaluation questions with accurate answers), and `PRESENTATION_OUTLINE.md` (9-slide outline). Read the limitations sections before presenting — in particular, all 38 entries remain `pending-human-review` and no speaker validation or learner testing has been conducted yet (framework in `research/`).
+
 ## Development
 
 Requirements: Node.js 22.12+ (or a compatible Node 20.19+ release) and npm.

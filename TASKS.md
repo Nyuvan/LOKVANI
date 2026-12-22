@@ -15,6 +15,9 @@
 - [x] Review pass: return keyboard focus to the situation question heading after Continue, category switch, mode switch and reset (previously dropped to `<body>`), and move focus to the feedback heading after answering.
 - [x] Review pass: separate the situation's expected register from each entry's recorded register label in feedback wording, so the two vocabularies are not shown as one taxonomy.
 - [x] Review pass: remove the localised “in this neighbourhood” claim from the elder-neighbour scenario (now “many Indian neighbourhoods”, matching the linked entry).
+- [x] Contextual Expression Explorer in the existing Explore detail panel: actual meaning, tone & register, when/when-not-to-use, field-derived common misunderstandings, same-job alternatives (curated groups in `src/data/alternatives.json`, validated for full coverage), same-form register comparisons, and one recall challenge per expression.
+- [x] Recall challenges reuse the expression's Situation Practice scenario where one exists, else match against verbatim dataset descriptions; answers feed the existing spaced review (contextual counters only for scenario-kind answers).
+- [x] Detail-panel practice launching: “Practice this expression” / “Try its situation” via a one-shot, self-clearing storage preference consumed by Practice on first render; no new route added.
 
 ## Remaining verification / product work
 - [ ] Install locked dependencies and run a production Vite build. _(Ran successfully in the Situation Practice and review passes on this machine; keep verifying on other machines.)_

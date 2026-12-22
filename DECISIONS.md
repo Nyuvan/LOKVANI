@@ -33,3 +33,11 @@
 **Reason:** Random distractors cannot teach register choice, and the dataset's register guidance already lives on the entries. Scenarios therefore reuse only that guidance, are labelled `illustrative`, and are validated to link to real entries — no new regional or research claims are invented. Where no scenario exists for an expression, the mode says so explicitly rather than fabricating one.
 
 **Compatibility:** Missed situation answers are recorded through the existing `recordPracticeResult` (with a `contextual` flag for counters) and re-queued in-session, exactly like other modes; no second scheduling system was introduced. The `lokvani_state_v1` key is unchanged; new practice fields default to zero on read.
+
+## 2026-12-22 — Expression detail becomes the Contextual Expression Explorer, built only from dataset fields
+
+**Decision:** Restructure the existing Explore detail panel (no new destination) into ordered sections — actual meaning, tone & register, when to use / when not to use, common misunderstandings, same-job alternatives, same-form register variants, recall challenge — and add per-expression practice launching. Alternatives come from curated groups in `alternatives.json` (expressions sharing a communicative job); misunderstandings, difference notes and the fallback recall challenge are assembled in `explorerEngine.js` strictly from fields already on the linked entries. The recall challenge reuses the expression's Situation Practice scenario when one exists (17 expressions), otherwise options are other entries' verbatim `whenToUse` descriptions. Answers record through the existing spaced review; only scenario-kind answers increment contextual counters.
+
+**Reason:** The dataset already carries the teaching content (meaning, tone, register, use/avoid guidance, comparisons, limitations), so the honest way to deepen the detail view is to surface and connect it rather than author new linguistic claims. A one-shot, self-clearing preference carries the practice launch target, keeping the four-route navigation and storage key unchanged.
+
+**Compatibility:** Older saved state without the new preference fields reads as null; the launch target is cleared on first practice render so revisiting Practice behaves normally.

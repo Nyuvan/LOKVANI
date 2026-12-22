@@ -68,7 +68,10 @@ export function renderExpressionCard(expr, { selectedId = null, index = null } =
   `;
 }
 
-export function renderDetailPanel(expr, { activeComparisonIndex = 0 } = {}) {
+export function renderDetailPanel(
+  expr,
+  { activeComparisonIndex = 0, alternatives = [], misunderstandings = [], recall = null, hasScenario = false } = {}
+) {
   if (!expr) {
     return `
       <aside class="detail-panel" aria-label="Expression details">
@@ -85,6 +88,8 @@ export function renderDetailPanel(expr, { activeComparisonIndex = 0 } = {}) {
   const comparisons = Array.isArray(expr.comparisons) ? expr.comparisons : [];
   const safeIndex = Math.min(activeComparisonIndex, Math.max(0, comparisons.length - 1));
   const activeComp = comparisons[safeIndex];
+  const recallAnswered = Boolean(recall?.answeredId);
+  const recallFeedback = recall?.feedback || null;
 
   return `
     <aside class="detail-panel" aria-label="Expression details for ${escapeHtml(expr.transliteration)}">
@@ -101,6 +106,7 @@ export function renderDetailPanel(expr, { activeComparisonIndex = 0 } = {}) {
             : ""
         }
         <p class="detail-idiom"><strong>In conversation:</strong> ${escapeHtml(expr.idiomaticEnglish)}</p>
+        <p class="detail-intent-line"><strong>Communicative job:</strong> ${escapeHtml(expr.intent)}</p>
 
         <div class="detail-toolbar">
           <button
@@ -120,43 +126,100 @@ export function renderDetailPanel(expr, { activeComparisonIndex = 0 } = {}) {
           >
             ${saved ? "Saved in Collection" : "Save to Collection"}
           </button>
+          ${
+            hasScenario
+              ? `<button type="button" class="btn btn-sm btn-primary" data-action="practice-scenario" data-id="${escapeHtml(expr.id)}">Try its situation</button>`
+              : ""
+          }
+          <button type="button" class="btn btn-sm ${hasScenario ? "" : "btn-primary"}" data-action="practice-expression" data-id="${escapeHtml(expr.id)}">Practice this expression</button>
         </div>
         <p class="speech-feedback" id="speech-feedback" role="status" aria-live="polite"></p>
       </div>
 
       <div class="detail-section">
-        <h3 class="detail-section-title">What does it mean?</h3>
+        <h3 class="detail-section-title">What it actually means</h3>
         <p>${escapeHtml(expr.contextualMeaning)}</p>
         ${
           expr.exampleConversation
-            ? `<blockquote class="example-quote">${escapeHtml(expr.exampleConversation)}</blockquote>`
+            ? `
+          <blockquote class="example-quote">${escapeHtml(expr.exampleConversation)}</blockquote>
+          <p class="subtle example-caption">Illustrative dialogue — wording examples in this dataset are written to show the pattern, not recorded speech.</p>
+        `
             : ""
         }
       </div>
 
       <div class="detail-section">
-        <h3 class="detail-section-title">What tone does it convey?</h3>
-        <p class="muted">${escapeHtml(expr.tone)}</p>
+        <h3 class="detail-section-title">Tone &amp; register</h3>
+        <p><span class="badge badge-register">${escapeHtml(expr.register)}</span>
+        <span class="muted"> recorded register for this entry</span></p>
+        <p class="muted" style="margin-top:0.45rem;">${escapeHtml(expr.tone)}</p>
+        ${
+          Array.isArray(expr.situations) && expr.situations.length
+            ? `<p style="font-size:0.9rem;margin-top:0.45rem;"><strong>Typical situations:</strong> ${expr.situations.map((s) => escapeHtml(s)).join(" · ")}</p>`
+            : ""
+        }
+        ${
+          expr.limitations
+            ? `<p class="subtle" style="font-size:0.86rem;margin-top:0.45rem;"><strong>Scope note:</strong> ${escapeHtml(expr.limitations)}</p>`
+            : ""
+        }
       </div>
 
       <div class="detail-section">
-        <h3 class="detail-section-title">When do people say it?</h3>
+        <h3 class="detail-section-title">When to use it</h3>
         <p style="font-size:0.93rem;">${escapeHtml(expr.whenToUse)}</p>
-        <p class="muted" style="font-size:0.92rem;margin-top:0.45rem;">
-          <strong>When to avoid it:</strong> ${escapeHtml(expr.whenToAvoid)}
-        </p>
+      </div>
+
+      <div class="detail-section">
+        <h3 class="detail-section-title">When not to use it</h3>
+        <p class="muted" style="font-size:0.92rem;">${escapeHtml(expr.whenToAvoid)}</p>
         ${
-          expr.limitations
-            ? `<p class="subtle" style="font-size:0.86rem;margin-top:0.45rem;"><strong>Regional / generational scope:</strong> ${escapeHtml(expr.limitations)}</p>`
+          misunderstandings.length
+            ? `
+          <h4 class="detail-sub-title">Common misunderstandings</h4>
+          <ul class="misunderstanding-list">
+            ${misunderstandings
+              .map(
+                (item) => `
+              <li><strong>${escapeHtml(item.title)}:</strong> ${escapeHtml(item.text)}</li>`
+              )
+              .join("")}
+          </ul>
+        `
             : ""
         }
       </div>
 
       ${
+        alternatives.length
+          ? `
+        <div class="detail-section">
+          <h3 class="detail-section-title">Same job, different fit</h3>
+          <p class="muted" style="font-size:0.9rem;">Other expressions used for a similar purpose. The difference is usually who you say it to, and how warm, blunt or formal it sounds.</p>
+          <ul class="alternative-list">
+            ${alternatives
+              .map(({ expression: alt, groupLabel, differenceNote }) => `
+              <li class="alternative-item">
+                <button type="button" class="alternative-head" data-action="inspect" data-id="${escapeHtml(alt.id)}" aria-label="Inspect ${escapeHtml(alt.transliteration)}">
+                  <span class="hindi" lang="hi">${escapeHtml(alt.hindi)}</span>
+                  <span class="muted" style="font-style:italic;">(${escapeHtml(alt.transliteration)})</span>
+                  <span class="badge badge-register">${escapeHtml(alt.register)}</span>
+                </button>
+                <p class="alternative-note"><span class="subtle">${escapeHtml(groupLabel)}.</span> ${escapeHtml(differenceNote)}</p>
+              </li>`)
+              .join("")}
+          </ul>
+        </div>
+      `
+          : ""
+      }
+
+      ${
         comparisons.length > 0
           ? `
         <div class="detail-section">
-          <h3 class="detail-section-title">How it shifts across situations</h3>
+          <h3 class="detail-section-title">Same expression, different register</h3>
           <div class="comparison-tabs" role="group" aria-label="Register comparisons">
             ${comparisons
               .map(
@@ -184,7 +247,74 @@ export function renderDetailPanel(expr, { activeComparisonIndex = 0 } = {}) {
               <p class="comparison-context">${escapeHtml(activeComp.context)}</p>
             </div>
           `
-              : ""
+            : ""
+          }
+        </div>
+      `
+          : ""
+      }
+
+      ${
+        recall?.challenge
+          ? `
+        <div class="detail-section recall-section">
+          <h3 class="detail-section-title">Recall challenge</h3>
+          ${
+            recall.challenge.kind === "scenario"
+              ? `
+            <p class="muted" style="font-size:0.9rem;"><strong>Who:</strong> ${escapeHtml(recall.challenge.scenario.relationship)} · <strong>Register needed:</strong> ${escapeHtml(recall.challenge.scenario.registerNeed)}</p>
+            <p style="font-size:0.95rem;margin-top:0.5rem;">${escapeHtml(recall.challenge.scenario.situation)}</p>
+            <p style="margin-top:0.45rem;"><strong>Which expression fits best?</strong></p>
+          `
+              : `
+            <p style="font-size:0.95rem;">Which description matches when <span class="hindi" lang="hi">${escapeHtml(expr.hindi)}</span> (${escapeHtml(expr.transliteration)}) is used appropriately?</p>
+          `
+          }
+          <div class="practice-options recall-options" role="group" aria-label="Recall challenge options">
+            ${recall.challenge.options
+              .map((opt) => {
+                let cls = "option-btn";
+                let suffix = "";
+                if (recallAnswered) {
+                  if (opt.id === recall.challenge.correctId) {
+                    cls += " is-correct";
+                    suffix = " — appropriate";
+                  } else if (opt.id === recall.answeredId) {
+                    cls += " is-wrong";
+                    suffix = " — your choice";
+                  }
+                }
+                const body =
+                  recall.challenge.kind === "scenario"
+                    ? `<span class="hindi" lang="hi" style="font-weight:600;">${escapeHtml(opt.hindi)}</span> <span class="muted" style="font-style:italic;">(${escapeHtml(opt.transliteration)})</span>`
+                    : `${escapeHtml(opt.whenToUse)}`;
+                return `
+              <button type="button" class="${cls}" data-action="recall-answer" data-id="${escapeHtml(opt.id)}" data-expr-id="${escapeHtml(expr.id)}" ${recallAnswered ? "disabled" : ""}>
+                ${body}${escapeHtml(suffix)}
+              </button>`;
+              })
+              .join("")}
+          </div>
+          ${
+            recallAnswered && recallFeedback
+              ? `
+            <div class="practice-reveal-box" aria-live="polite">
+              <h4 tabindex="-1" id="recall-feedback" style="font-size:0.95rem;margin-bottom:0.35rem;">${escapeHtml(recallFeedback.headline)}</h4>
+              <p style="font-size:0.92rem;">${escapeHtml(recallFeedback.why)}</p>
+              ${
+                recallFeedback.comparison
+                  ? `<p class="muted" style="font-size:0.9rem;margin-top:0.35rem;">${escapeHtml(recallFeedback.comparison)}</p>`
+                  : ""
+              }
+              <p class="muted" style="font-size:0.9rem;margin-top:0.35rem;"><strong>Watch out:</strong> ${escapeHtml(recallFeedback.watchOut)}</p>
+              ${
+                recallFeedback.needsRevision
+                  ? `<p style="font-size:0.9rem;margin-top:0.35rem;">Recorded in your spaced review — this will come back for revision.</p>`
+                  : ""
+              }
+            </div>
+          `
+            : ""
           }
         </div>
       `

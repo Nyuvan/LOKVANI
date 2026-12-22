@@ -1,10 +1,12 @@
-import { toggleSave, recordExplored } from "../../js/storage.js";
+import { toggleSave, recordExplored, recordPracticeResult, setPracticeFocus } from "../../js/storage.js";
 import { escapeHtml, updateSavedBadges } from "../../components/nav.js";
 import { renderExpressionCard, renderDetailPanel, bindSpeechButton } from "../../components/expressionCard.js";
 import { animateDetailReveal } from "../../js/animations.js";
 import { renderAtlasSection } from "./atlasSection.js";
+import { buildMisunderstandings, buildRecallChallenge, evaluateRecall, findScenarioFor, getAlternatives } from "./explorerEngine.js";
 
-export function renderExploreView(root, expressions, initialFocusId = null, atlasThemes = []) {
+export function renderExploreView(root, expressions, initialFocusId = null, atlasThemes = [], scenarios = [], alternativeGroups = []) {
+  const byId = new Map(expressions.map((e) => [e.id, e]));
   const categories = ["All", ...new Set(expressions.map((e) => e.category))];
   const registers = ["All", "casual", "polite", "formal", "code-switched"];
 
@@ -14,7 +16,19 @@ export function renderExploreView(root, expressions, initialFocusId = null, atla
     register: "All",
     selectedId: initialFocusId || expressions[0]?.id || null,
     comparisonIndex: 0,
+    recallById: {},
   };
+
+  function ensureRecall(expr) {
+    if (!state.recallById[expr.id]) {
+      state.recallById[expr.id] = {
+        challenge: buildRecallChallenge(expr, byId, scenarios),
+        answeredId: null,
+        feedback: null,
+      };
+    }
+    return state.recallById[expr.id];
+  }
 
   if (state.selectedId) {
     recordExplored(state.selectedId);
@@ -94,6 +108,10 @@ export function renderExploreView(root, expressions, initialFocusId = null, atla
     if (detailSlot) {
       detailSlot.innerHTML = renderDetailPanel(selectedExpr, {
         activeComparisonIndex: state.comparisonIndex,
+        alternatives: selectedExpr ? getAlternatives(selectedExpr, byId, alternativeGroups) : [],
+        misunderstandings: selectedExpr ? buildMisunderstandings(selectedExpr) : [],
+        recall: selectedExpr ? ensureRecall(selectedExpr) : null,
+        hasScenario: selectedExpr ? Boolean(findScenarioFor(selectedExpr.id, scenarios)) : false,
       });
       bindSpeechButton(detailSlot);
     }
@@ -253,6 +271,31 @@ export function renderExploreView(root, expressions, initialFocusId = null, atla
     } else if (action === "select-comparison") {
       state.comparisonIndex = Number(btn.getAttribute("data-index")) || 0;
       renderResultsOnly();
+    } else if (action === "recall-answer" && id) {
+      const exprId = btn.getAttribute("data-expr-id");
+      const recallState = exprId ? state.recallById[exprId] : null;
+      if (recallState?.challenge && !recallState.answeredId) {
+        recallState.answeredId = id;
+        recallState.feedback = evaluateRecall(recallState.challenge, id, byId);
+        // Scenario challenges count as contextual practice; description challenges
+        // feed the same spaced review without inflating contextual counters.
+        recordPracticeResult(exprId, recallState.feedback.isCorrect, null, {
+          contextual: recallState.challenge.kind === "scenario",
+        });
+        renderResultsOnly();
+        const box = shell.querySelector("#recall-feedback");
+        if (box) {
+          box.focus({ preventScroll: false });
+          animateDetailReveal(box.closest(".practice-reveal-box") || box);
+        }
+      }
+    } else if (action === "practice-expression" && id) {
+      setPracticeFocus({ expressionId: id });
+      window.location.hash = "practice";
+    } else if (action === "practice-scenario" && id) {
+      const scenario = findScenarioFor(id, scenarios);
+      setPracticeFocus({ expressionId: id, scenarioId: scenario?.id || null });
+      window.location.hash = "practice";
     } else if (btn.hasAttribute("data-atlas-open")) {
       const id = btn.getAttribute("data-atlas-open");
       state.selectedId = id;

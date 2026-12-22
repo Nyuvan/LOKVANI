@@ -2,6 +2,7 @@ import expressions from "../src/data/expressions.json" with { type: "json" };
 import slang from "../src/data/slang.json" with { type: "json" };
 import atlasThemes from "../src/data/atlasThemes.json" with { type: "json" };
 import scenarios from "../src/data/scenarios.json" with { type: "json" };
+import alternativesData from "../src/data/alternatives.json" with { type: "json" };
 
 const errors = [];
 const allowedEvidence = new Set(["documented", "illustrative", "variable"]);
@@ -110,6 +111,38 @@ if (!Array.isArray(scenarios)) {
   }
 }
 
+// Alternative-expression groups must reference real entries and collectively cover every entry,
+// so the Explorer never shows an empty or dangling "alternatives" section.
+{
+  const groups = alternativesData?.groups;
+  if (!Array.isArray(groups) || groups.length === 0) {
+    errors.push("alternatives.groups must be a non-empty array.");
+  } else {
+    const covered = new Set();
+    const groupIds = new Set();
+    for (const [index, group] of groups.entries()) {
+      const at = `alternatives.groups[${index}]`;
+      if (!group?.id || !group?.label || !Array.isArray(group.ids)) {
+        errors.push(`${at} is missing id, label, or ids.`);
+        continue;
+      }
+      if (groupIds.has(group.id)) errors.push(`${at} duplicates group id "${group.id}".`);
+      groupIds.add(group.id);
+      if (group.ids.length < 2) errors.push(`${at}.ids must contain at least 2 entries.`);
+      const seen = new Set();
+      for (const id of group.ids) {
+        if (seen.has(id)) errors.push(`${at} duplicates entry id "${id}".`);
+        seen.add(id);
+        if (!combinedIds.has(id)) errors.push(`${at} references unknown entry id "${id}".`);
+        covered.add(id);
+      }
+    }
+    for (const id of combinedIds) {
+      if (!covered.has(id)) errors.push(`alternatives must include entry "${id}" in at least one group.`);
+    }
+  }
+}
+
 const allIds = [...expressions, ...slang].map((entry) => entry.id);
 if (new Set(allIds).size !== allIds.length) errors.push("Expression and slang IDs must be unique across both datasets.");
 
@@ -118,5 +151,5 @@ if (errors.length) {
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {
-  console.log(`Data validation passed: ${expressions.length} expressions, ${slang.length} slang entries, ${atlasThemes.length} atlas themes, ${scenarios.length} scenarios.`);
+  console.log(`Data validation passed: ${expressions.length} expressions, ${slang.length} slang entries, ${atlasThemes.length} atlas themes, ${scenarios.length} scenarios, ${alternativesData.groups.length} alternative groups.`);
 }

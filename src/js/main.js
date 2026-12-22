@@ -2,6 +2,7 @@ import expressions from "../data/expressions.json";
 import slangItems from "../data/slang.json";
 import atlasThemes from "../data/atlasThemes.json";
 import scenarios from "../data/scenarios.json";
+import alternativesData from "../data/alternatives.json";
 import { initNavigation, setActiveNav, updateSavedBadges } from "../components/nav.js";
 import { renderExploreView } from "../features/explore/view.js";
 import { renderCollectionView } from "../features/collection/view.js";
@@ -39,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (view === "explore") {
-      renderExploreView(appRoot, ALL_EXPRESSIONS, focusExpressionId, atlasThemes);
+      renderExploreView(appRoot, ALL_EXPRESSIONS, focusExpressionId, atlasThemes, scenarios, alternativesData.groups || []);
     } else if (view === "collection") {
       renderCollectionView(appRoot, ALL_EXPRESSIONS, openExpressionById);
     } else if (view === "practice") {

@@ -3,6 +3,7 @@ import {
   recordPracticeResult,
   resetPracticeProgress,
   getSavedEntries,
+  consumePracticeFocus,
 } from "../../js/storage.js";
 import { escapeHtml } from "../../components/nav.js";
 import { animateDetailReveal } from "../../js/animations.js";
@@ -39,7 +40,12 @@ export function renderPracticeView(root, expressions, scenarios = []) {
   const allIds = expressions.map((e) => e.id);
   const byId = new Map(expressions.map((e) => [e.id, e]));
 
-  let mode = "reveal"; // 'reveal' | 'situation' | 'mcq' | 'saved'
+  // One-shot launch from Explore's detail panel ("Practice this expression").
+  const pendingFocus = consumePracticeFocus();
+  let focusExpressionId = pendingFocus.expressionId && byId.has(pendingFocus.expressionId) ? pendingFocus.expressionId : null;
+  let focusScenarioId = pendingFocus.scenarioId && scenarios.some((s) => s.id === pendingFocus.scenarioId) ? pendingFocus.scenarioId : null;
+
+  let mode = focusScenarioId ? "situation" : "reveal"; // 'reveal' | 'situation' | 'mcq' | 'saved'
   let activeItem = null;
   let revealed = false;
   let selectedOptionId = null;
@@ -79,6 +85,10 @@ export function renderPracticeView(root, expressions, scenarios = []) {
     }
     if (scenarioQueue.length === 0) {
       scenarioQueue = buildScenarioQueue(pool, byId, getPracticeStats(allIds).needingRevisionIds);
+      if (focusScenarioId && poolById.has(focusScenarioId)) {
+        scenarioQueue = [focusScenarioId, ...scenarioQueue.filter((id) => id !== focusScenarioId)];
+      }
+      focusScenarioId = null;
     }
     while (scenarioQueue.length && !poolById.has(scenarioQueue[0])) scenarioQueue.shift();
     if (scenarioQueue.length === 0) scenarioQueue = buildScenarioQueue(pool, byId, []);
@@ -106,6 +116,10 @@ export function renderPracticeView(root, expressions, scenarios = []) {
       return;
     }
     if (sessionQueue.length === 0) sessionQueue = deck.map((entry) => entry.id);
+    if (focusExpressionId) {
+      sessionQueue = [focusExpressionId, ...sessionQueue.filter((id) => id !== focusExpressionId)];
+      focusExpressionId = null;
+    }
     const nextId = sessionQueue.shift();
     const item = byId.get(nextId) || deck[0];
     activeItem = item;

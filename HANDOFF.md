@@ -1,6 +1,34 @@
-# Handoff — 2026-12-22 (independent review pass)
+# Handoff — 2026-12-22 (Contextual Expression Explorer milestone)
 
 ## Current state (latest pass)
+
+The existing Explore detail panel is now the **Contextual Expression Explorer** (no new navigation destination): actual meaning (with the example dialogue captioned as illustrative), tone & register with recorded register and limitations/situations where the entry has them, when to use / when not to use, common misunderstandings derived only from the entry's own fields (literal-vs-conversational trap, `whenToAvoid`, multi-register variants, scope limitations), "Same job, different fit" alternatives from curated groups in `src/data/alternatives.json` (each note built from the alternative's recorded register/intent/`whenToUse`, clickable to inspect that expression), the existing same-form register comparisons, and one recall challenge per expression. Recall challenges reuse the expression's Situation Practice scenario for the 17 expressions that have one; the other 21 get a description-matching challenge whose options are verbatim `whenToUse` texts from the dataset. Answers show register/intent feedback, move focus to the feedback heading, and record through the existing spaced review (scenario-kind answers also increment contextual counters). Detail actions: Listen (existing speech), Save to Collection (existing), "Try its situation" (scenario expressions only) and "Practice this expression", both launching Practice via a one-shot storage preference that Practice consumes and clears on first render — scenario launches open Situation Practice on that scenario, expression launches put that expression first in Reveal.
+
+New/changed code: `src/features/explore/explorerEngine.js` (pure helpers), `src/data/alternatives.json` (11 groups covering all 38 entries), `src/components/expressionCard.js` (detail markup), `src/features/explore/view.js` (recall state + actions), `src/features/practice/view.js` (consume launch focus), `src/js/storage.js` (`setPracticeFocus`/`consumePracticeFocus`, legacy-safe defaults), `src/js/main.js` (passes scenarios + alternative groups to Explore), `src/styles/main.css` (detail sections), `scripts/validate-data.js` (alternative-group coverage), `tests/explorer.test.js` (6 tests).
+
+## Verified (Explorer pass, actually executed)
+- `npm run validate:data` passed: 25 expressions, 13 slang, 5 atlas themes, 17 scenarios, 11 alternative groups.
+- `npm test` passed: 15 tests (9 prior + 6 explorer/storage-focus).
+- `npm run build` passed (Vite 8.4.2, 27 modules).
+- Headless Chrome via DevTools Protocol at 390×844 (and overflow check at 1280×900), zero console errors/exceptions:
+  - Default detail (अच्छा) shows all sections, 3 alternatives, 3 misunderstandings, description-kind recall with 4 verbatim options; no horizontal overflow.
+  - Answering recall wrong shows "belongs to a different expression" feedback, focus on `#recall-feedback`, options disabled, review record created with `lastWasCorrect:false`, contextual attempts unchanged (0).
+  - Save toggle from detail persists `saved: {accha}` and updates `aria-pressed`.
+  - Clicking an alternative inspects that expression in place.
+  - "Try its situation" for सुनिएगा lands in Practice with Situation Practice pressed on the classroom-professor scenario.
+  - "Practice this expression" for बिल्कुल lands in Reveal with बिल्कुल first; revisiting Practice afterwards shows the focus preference cleared to null.
+
+## Not verified (Explorer pass)
+- Real touch devices, Safari/Firefox, screen-reader spoken output (focus movement was observed programmatically only).
+- SpeechSynthesis playback itself (button wiring exercised only insofar as rendering; no Hindi voice guaranteed in headless Chrome).
+- Recall challenge for a scenario-backed expression answered in the detail panel (scenario kind) was unit-tested, not clicked through; description kind was clicked through.
+- Human linguistic review of the new alternative groupings beyond the linked entries' stated intents; groupings are presented as dataset organisation, and each note quotes the alternative's own recorded guidance.
+
+---
+
+# Handoff — 2026-12-22 (independent review pass)
+
+## Current state (review pass)
 
 Independent senior review of the Situation Practice milestone. No regressions in navigation, storage, retry or other practice modes were found; three confirmed issues were fixed:
 

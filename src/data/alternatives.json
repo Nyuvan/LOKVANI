@@ -1,0 +1,15 @@
+{
+  "groups": [
+    { "id": "comfort", "label": "Comforting & reassuring", "ids": ["pareshan-mat-ho", "koi-baat-nahi", "chalta-hai", "slang-chill-kar", "dekh-lenge"] },
+    { "id": "agree", "label": "Agreeing & accepting", "ids": ["bilkul", "theek-hai", "accha", "ho-sakta-hai", "slang-pakka"] },
+    { "id": "defer", "label": "Softening, deferring or indirect refusal", "ids": ["dekhte-hain", "dekh-lenge", "ho-sakta-hai"] },
+    { "id": "clarify", "label": "Clarifying & repairing misunderstanding", "ids": ["matlab", "mera-matlab-woh-nahi-tha", "slang-bole-to"] },
+    { "id": "attention", "label": "Getting attention & asking politely", "ids": ["suniyega", "zara-batana", "ek-minute-ruko", "thoda-sa"] },
+    { "id": "greet", "label": "Greeting & checking in", "ids": ["kya-haal-hai", "khana-kha-liya", "aap-kahan-ja-rahe-hain"] },
+    { "id": "thanks-welcome", "label": "Thanking & welcoming", "ids": ["shukriya-dhanyavaad", "koi-baat-nahi", "apna-hi-ghar-samjho"] },
+    { "id": "manage", "label": "Making do & managing", "ids": ["manage-ho-jayega", "kaam-chal-jayega", "chalta-hai", "dekh-lenge"] },
+    { "id": "quick-reply", "label": "Quick replies: coming, pausing, confirming", "ids": ["abhi-aaya", "bas", "ek-minute-ruko", "theek-hai"] },
+    { "id": "praise-react", "label": "Praising & reacting casually", "ids": ["slang-mast", "are-yaar", "slang-bhaisahab", "slang-riyal", "accha"] },
+    { "id": "peer-slang", "label": "Peer slang & teasing", "ids": ["slang-flex-karna", "slang-footage-khana", "slang-timepass", "slang-scene-kya-hai", "slang-jugaad", "slang-sorted-hai", "slang-abe"] }
+  ]
+}

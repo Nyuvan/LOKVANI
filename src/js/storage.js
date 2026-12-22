@@ -12,6 +12,8 @@ const DEFAULT_STATE = {
   },
   preferences: {
     lastView: "explore",
+    practiceFocusExpressionId: null,
+    practiceFocusScenarioId: null,
   },
 };
 
@@ -35,6 +37,8 @@ function readState() {
       },
       preferences: {
         lastView: parsed.preferences?.lastView || "explore",
+        practiceFocusExpressionId: typeof parsed.preferences?.practiceFocusExpressionId === "string" ? parsed.preferences.practiceFocusExpressionId : null,
+        practiceFocusScenarioId: typeof parsed.preferences?.practiceFocusScenarioId === "string" ? parsed.preferences.practiceFocusScenarioId : null,
       },
     };
   } catch {
@@ -225,4 +229,27 @@ export function setLastView(view) {
 
 export function getLastView() {
   return readState().preferences.lastView || "explore";
+}
+
+// One-shot launch target from Explore ("Practice this expression"): consumed
+// and cleared by the practice view on its first render, never persisted beyond that.
+export function setPracticeFocus({ expressionId = null, scenarioId = null } = {}) {
+  const state = readState();
+  state.preferences.practiceFocusExpressionId = expressionId || null;
+  state.preferences.practiceFocusScenarioId = scenarioId || null;
+  writeState(state);
+}
+
+export function consumePracticeFocus() {
+  const state = readState();
+  const focus = {
+    expressionId: state.preferences.practiceFocusExpressionId || null,
+    scenarioId: state.preferences.practiceFocusScenarioId || null,
+  };
+  if (focus.expressionId || focus.scenarioId) {
+    state.preferences.practiceFocusExpressionId = null;
+    state.preferences.practiceFocusScenarioId = null;
+    writeState(state);
+  }
+  return focus;
 }

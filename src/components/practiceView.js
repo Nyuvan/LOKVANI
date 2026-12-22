@@ -24,6 +24,7 @@ export function renderPracticeView(root, expressions) {
   let selectedOptionId = null;
   let sessionAnswered = 0;
   let currentOptions = [];
+  let pendingAgainId = null;
 
   function getDeck() {
     if (mode === "saved") {
@@ -45,7 +46,13 @@ export function renderPracticeView(root, expressions) {
     if (deck.length === 0) {
       activeItem = null;
       currentOptions = [];
+      pendingAgainId = null;
       return;
+    }
+    if (pendingAgainId) {
+      const againIdx = deck.findIndex((e) => e.id === pendingAgainId);
+      if (againIdx >= 0) currentIndex = againIdx;
+      pendingAgainId = null;
     }
     const item = deck[currentIndex % deck.length];
     activeItem = item;
@@ -277,60 +284,70 @@ export function renderPracticeView(root, expressions) {
     `;
   }
 
-  function bindEvents(deck, item) {
-    root.querySelectorAll("[data-mode]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        mode = btn.getAttribute("data-mode");
+  function bindEvents() {
+    if (root.dataset.bound) return;
+    root.dataset.bound = "1";
+
+    root.addEventListener("click", (e) => {
+      const modeBtn = e.target.closest("[data-mode]");
+      if (modeBtn) {
+        mode = modeBtn.getAttribute("data-mode");
         currentIndex = 0;
         prepareQuestion();
         render();
-      });
-    });
+        return;
+      }
 
-    root.querySelector("#reveal-btn")?.addEventListener("click", () => {
-      revealed = true;
-      render();
-      const box = root.querySelector("#practice-reveal-box");
-      if (box) animateDetailReveal(box);
-    });
+      if (e.target.matches("#reveal-btn")) {
+        revealed = true;
+        render();
+        const box = root.querySelector("#practice-reveal-box");
+        if (box) animateDetailReveal(box);
+        return;
+      }
 
-    root.querySelectorAll("[data-srs]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (!item) return;
-        const quality = btn.getAttribute("data-srs");
-        recordPracticeResult(item.id, quality !== "again", quality);
+      const srsBtn = e.target.closest("[data-srs]");
+      if (srsBtn && activeItem) {
+        const quality = srsBtn.getAttribute("data-srs");
+        const isCorrect = quality !== "again";
+        recordPracticeResult(activeItem.id, isCorrect, quality);
         sessionAnswered += 1;
-        currentIndex = (currentIndex + 1) % Math.max(1, deck.length);
+        if (quality === "again") {
+          pendingAgainId = activeItem.id;
+        } else {
+          currentIndex = (currentIndex + 1) % Math.max(1, deck.length);
+        }
         prepareQuestion();
         render();
-      });
-    });
+        return;
+      }
 
-    root.querySelectorAll("[data-option-id]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (!item || selectedOptionId !== null) return;
-        selectedOptionId = btn.getAttribute("data-option-id");
-        const isCorrect = selectedOptionId === item.id;
-        recordPracticeResult(item.id, isCorrect);
+      const optBtn = e.target.closest("[data-option-id]");
+      if (optBtn && activeItem && selectedOptionId === null) {
+        selectedOptionId = optBtn.getAttribute("data-option-id");
+        const isCorrect = selectedOptionId === activeItem.id;
+        recordPracticeResult(activeItem.id, isCorrect);
         sessionAnswered += 1;
         render();
         const box = root.querySelector("#practice-reveal-box");
         if (box) animateDetailReveal(box);
-      });
-    });
+        return;
+      }
 
-    root.querySelector("#next-question-btn")?.addEventListener("click", () => {
-      currentIndex = (currentIndex + 1) % Math.max(1, deck.length);
-      prepareQuestion();
-      render();
-    });
+      if (e.target.matches("#next-question-btn")) {
+        currentIndex = (currentIndex + 1) % Math.max(1, deck.length);
+        prepareQuestion();
+        render();
+        return;
+      }
 
-    root.querySelector("#reset-progress-btn")?.addEventListener("click", () => {
-      resetPracticeProgress();
-      sessionAnswered = 0;
-      currentIndex = 0;
-      prepareQuestion();
-      render();
+      if (e.target.matches("#reset-progress-btn")) {
+        resetPracticeProgress();
+        sessionAnswered = 0;
+        currentIndex = 0;
+        prepareQuestion();
+        render();
+      }
     });
   }
 
